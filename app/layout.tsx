@@ -14,13 +14,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://linaamai.com"),
+
   title: {
     default: "Lina Amai",
     template: "%s | Lina Amai",
   },
+
   description:
-    "Site oficial de Lina Amai, AI Idol, artista musical e presença digital brasileira.",
-  metadataBase: new URL("https://linaamai.com"),
+    "Site oficial de Lina Amai, AI Idol, artista musical e presença digital brasileira que conecta pessoas por meio da música, da arte e da inteligência artificial.",
+
+  alternates: {
+    canonical: "/",
+  },
 };
 
 export default function RootLayout({
