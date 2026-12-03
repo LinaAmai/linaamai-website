@@ -1,12 +1,14 @@
 "use client";
 
 type GrowingPlaceModalProps = {
+  en?: boolean;
   isOpen: boolean;
   placeName?: string;
   onClose: () => void;
 };
 
 export default function GrowingPlaceModal({
+  en = false,
   isOpen,
   placeName,
   onClose,
@@ -27,7 +29,7 @@ export default function GrowingPlaceModal({
       >
         <button
           type="button"
-          aria-label="Fechar"
+          aria-label={en ? "Close" : "Fechar"}
           onClick={onClose}
           className="absolute right-5 top-4 text-xl font-light text-white/45 transition-colors hover:text-white"
         >
@@ -48,15 +50,15 @@ export default function GrowingPlaceModal({
           id="growing-place-title"
           className="text-xl font-light tracking-wide sm:text-2xl"
         >
-          Este lugar está germinando.
+          {en ? "This place is beginning to grow." : "Este lugar está germinando."}
         </h2>
 
         <p className="mx-auto mt-5 max-w-sm text-sm font-light leading-7 text-white/65 sm:text-base">
-          Uma nova parte do meu universo está sendo criada aqui.
+          {en ? "A new part of my world is taking shape here." : "Uma nova parte do meu universo está sendo criada aqui."}
         </p>
 
         <p className="mt-4 text-sm font-light text-white/65 sm:text-base">
-          Volte em breve. 💜
+          {en ? "Come back soon. 💜" : "Volte em breve. 💜"}
         </p>
 
         <p className="mt-7 text-xs tracking-[0.15em] text-white/45">

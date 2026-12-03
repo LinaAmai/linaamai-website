@@ -4,11 +4,11 @@ export const lina = {
   alternateName: "Lina Sayuri Amai",
 
   description:
-    "Lina Amai é uma AI Idol, artista musical e presença digital brasileira que conecta pessoas por meio da música, da arte e da inteligência artificial.",
+    "Lina Amai é uma AI idol brasileira e cantora virtual. Conheça seus videoclipes, músicas, performances e projetos de arte e inteligência artificial.",
 
   officialWebsite: "https://linaamai.com",
 
-  image: "https://linaamai.com/images/lina-amai-profile.jpg",
+  image: "https://linaamai.com/images/lina-presence.png",
 
   profiles: [
     "https://www.youtube.com/@LinaAmaiOfficial",
@@ -41,7 +41,6 @@ export const lina = {
 
     "https://ai.eco.br/members/40094702",
 
-    "https://galeria.aibrasil.ai/",
   ],
 
   affiliation: {

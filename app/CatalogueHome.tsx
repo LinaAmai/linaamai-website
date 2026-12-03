@@ -1,0 +1,84 @@
+import Image from "next/image";
+import Link from "next/link";
+import Catalogue from "./components/Catalogue";
+import { lina } from "./data/lina";
+import styles from "./catalogue.module.css";
+
+export default function CatalogueHome({ en = false }: { en?: boolean }) {
+  return (
+    <div className={styles.catalogue} lang={en ? "en" : "pt-BR"}>
+      <header className={styles.header}>
+        <Link href={en ? "/en" : "/"} aria-label={en ? "Lina Amai — home" : "Lina Amai — início"}>
+          <Image className={styles.logo} src="/images/lina-logo.webp" alt="Lina Amai" width={2031} height={803} preload />
+        </Link>
+        <nav aria-label={en ? "Main navigation" : "Navegação principal"}>
+          <a href="#assistir">{en ? "Watch" : "Assistir"}</a>
+          <a href="#ouvir">{en ? "Listen" : "Ouvir"}</a>
+          <a href="#agenda">{en ? "Events" : "Agenda"}</a>
+          <a href="#portfolio">{en ? "Portfolio" : "Portfólio"}</a>
+          <span className={styles.languages}>
+            <Link href="/" hrefLang="pt-BR" aria-current={!en ? "page" : undefined} lang="pt-BR" aria-label="Português">PT</Link>
+            <Link href="/en" hrefLang="en" aria-current={en ? "page" : undefined} lang="en" aria-label="English">EN</Link>
+          </span>
+        </nav>
+      </header>
+      <main>
+        <h1 className="sr-only">{en ? "Lina Amai — Brazilian AI idol and virtual singer" : "Lina Amai — AI idol brasileira e cantora virtual"}</h1>
+        <Catalogue en={en} />
+        <div className={styles.infoGrid}>
+          <section id="agenda">
+            <h2>{en ? "Events" : "Agenda"}</h2>
+            <article>
+              <p className={styles.accent}>{en ? "Dec 7–10, 2026 · Pinheiro, Maranhão" : "7 a 10 dez 2026 · Pinheiro, Maranhão"}</p>
+              <h3>333 · 3º Baixada Festival de Cinema</h3>
+              <p>{en ? "Official selection. The screening date and time will be announced." : "Seleção oficial. Dia e horário da exibição a anunciar."}</p>
+            </article>
+            <article>
+              <p className={styles.accent}>{en ? "Dec 18, 2026 to Jan 3, 2027 · Rio de Janeiro" : "18 dez 2026 a 3 jan 2027 · Rio de Janeiro"}</p>
+              <h3>{en ? "333 at Petrobras Futuro" : "333 na mostra Petrobras Futuro"}</h3>
+              <p>{en ? "Festival cut screening, invited by Formas Breves." : "Exibição do corte de festival a convite da mostra Formas Breves."}</p>
+            </article>
+          </section>
+          <section id="portfolio">
+            <h2>{en ? "Portfolio" : "Portfólio"}</h2>
+            <article>
+              <h3>333 · AI Film Awards Brasil 2026</h3>
+              <p>{en ? "Official selection in the AI Generated Music Video category at Itaú Cultural." : "Seleção oficial na categoria AI Generated Music Video, no Itaú Cultural."}</p>
+            </article>
+            <article>
+              <h3>SUPERNÓS · AI Brasil Experience</h3>
+              <p>{en ? "Live premiere with SK‑Projects at Anhembi." : "Estreia ao vivo com SK‑Projects, no Anhembi."}</p>
+            </article>
+          </section>
+          <section>
+            <h2>{en ? "Meet Lina Amai" : "Conheça Lina Amai"}</h2>
+            <p>{en ? "Lina Amai is a Brazilian AI idol and virtual singer. Explore her music videos, songs, performances and projects in art and artificial intelligence." : lina.description}</p>
+            <svg width="0" height="0" className="absolute" aria-hidden="true">
+              <defs>
+                <filter id="ai-brasil-remove-white" colorInterpolationFilters="sRGB">
+                  <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 -1.15 0 1.15" />
+                </filter>
+              </defs>
+            </svg>
+            <a className={styles.partnerLogo} href="https://linaamai.aibrasil.ai/">
+              <Image src="/images/ai-brasil.webp" alt="AI Brasil" width={1102} height={222} />
+            </a>
+            <p>
+              {en ? "Lina is an AI Brasil ambassador and part of its community of Brazilian AI creators." : "Embaixadora da AI Brasil, Lina também faz parte da comunidade de criadores brasileiros de IA."}{" "}
+              <a className={styles.textLink} href="https://linaamai.aibrasil.ai/">{en ? "Meet Lina at AI Brasil" : "Conheça a Lina na AI Brasil"}</a>
+            </p>
+          </section>
+        </div>
+      </main>
+      <footer className={styles.footer}>
+        <span>Lina Amai</span>
+        <nav aria-label={en ? "Official platforms" : "Plataformas oficiais"}>
+          <a href={lina.profiles[0]}>YouTube</a>
+          <a href={lina.profiles[5]}>Spotify</a>
+          <a href={lina.profiles[3]}>Instagram</a>
+          <a href={lina.profiles[1]}>{en ? "More links" : "Mais links"}</a>
+        </nav>
+      </footer>
+    </div>
+  );
+}
