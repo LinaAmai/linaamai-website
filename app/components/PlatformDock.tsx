@@ -71,7 +71,7 @@ const platforms: Platform[] = [
   },
 ];
 
-export default function PlatformDock() {
+export default function PlatformDock({ en = false }: { en?: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
@@ -118,7 +118,7 @@ export default function PlatformDock() {
       {/* Pequeno indicador de toque no celular e tablet */}
       <button
         type="button"
-        aria-label="Abrir plataformas da Lina"
+        aria-label={en ? "Open Lina’s platforms" : "Abrir plataformas da Lina"}
         aria-expanded={isOpen}
         onClick={() => setIsOpen((current) => !current)}
         className="absolute bottom-0 left-1/2 z-[60] flex h-8 w-28 -translate-x-1/2 items-center justify-center md:hidden"
@@ -136,7 +136,7 @@ export default function PlatformDock() {
             : "pointer-events-none translate-y-10 opacity-0"
         }`}
       >
-        <nav aria-label="Plataformas oficiais da Lina">
+        <nav aria-label={en ? "Lina’s official platforms" : "Plataformas oficiais da Lina"}>
           <ul className="flex flex-wrap items-end justify-center gap-4 sm:gap-5 md:flex-nowrap md:gap-6">
             {platforms.map((platform, index) => {
               const isHovered = hoveredIndex === index;
@@ -158,7 +158,7 @@ export default function PlatformDock() {
                     href={platform.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${platform.name} — abre em uma nova aba`}
+                    aria-label={`${platform.name} — ${en ? "opens in a new tab" : "abre em uma nova aba"}`}
                     title={platform.name}
                     onMouseEnter={() => setHoveredIndex(index)}
                     onMouseLeave={() => setHoveredIndex(null)}

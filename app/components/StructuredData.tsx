@@ -12,7 +12,7 @@ export default function StructuredData() {
     image: lina.image,
     description: lina.description,
 
-    jobTitle: "AI Idol e artista musical",
+    jobTitle: "AI idol brasileira e cantora virtual",
 
     sameAs: lina.profiles,
 

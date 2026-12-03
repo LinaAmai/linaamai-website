@@ -38,7 +38,15 @@ const rightItems = [
   { label: "Loja", href: "/loja" },
 ];
 
-export default function PresenceNavigation() {
+export default function PresenceNavigation({ en = false }: { en?: boolean }) {
+  const words: Record<string, string> = {
+    "Quem é Lina": "About Lina", "Músicas": "Music", "Universos": "Worlds", "Galeria": "Gallery",
+    "Revista": "Magazine", "Colecionáveis": "Collectibles", "Linha do tempo": "Timeline", "Imprensa": "Press",
+    "Galeria AI Brasil ↗": "AI Brasil Gallery ↗", "Comunidade": "Community", "Fragmentos": "Fragments",
+    "Agenda": "Events", "Conversar com Lina": "Talk to Lina", "Fãs colaboradores": "Fan contributors",
+    "Guardiões": "Guardians", "Apoiar ↗": "Support ↗", "Parceiros": "Partners", "Loja": "Shop",
+  };
+  const t = (text: string) => en ? words[text] ?? text : text;
   const [openPanel, setOpenPanel] = useState<OpenPanel>(null);
   const [growingPlace, setGrowingPlace] = useState<string | null>(null);
 
@@ -56,7 +64,7 @@ function openGrowingPlace(placeName: string) {
       {/* Área central: tocar/clicar na Lina recolhe qualquer menu */}
       <button
         type="button"
-        aria-label="Fechar navegação"
+        aria-label={en ? "Close navigation" : "Fechar navegação"}
         onClick={closeEverything}
         className="absolute inset-0 z-10 cursor-default bg-transparent"
       />
@@ -71,7 +79,7 @@ function openGrowingPlace(placeName: string) {
       {/* Botão discreto para toque na esquerda */}
       <button
         type="button"
-        aria-label="Abrir menu para conhecer Lina"
+        aria-label={en ? "Open the About Lina menu" : "Abrir menu para conhecer Lina"}
         aria-expanded={openPanel === "left"}
         onClick={() =>
           setOpenPanel(openPanel === "left" ? null : "left")
@@ -95,10 +103,10 @@ function openGrowingPlace(placeName: string) {
         }`}
       >
         <p className="mb-8 text-[10px] uppercase tracking-[0.45em] text-white/45">
-          Conheça Lina
+          {en ? "Meet Lina" : "Conheça Lina"}
         </p>
 
-        <nav aria-label="Conheça Lina">
+        <nav aria-label={en ? "Meet Lina" : "Conheça Lina"}>
           <ul className="space-y-4">
             {leftItems.map((item) => (
               <li key={item.href}>
@@ -111,16 +119,16 @@ function openGrowingPlace(placeName: string) {
                     className="group flex items-center gap-3 text-lg font-light text-white/72 transition-colors duration-300 hover:text-white"
                   >
                     <span className="h-px w-0 bg-white/70 transition-all duration-300 group-hover:w-5" />
-                    {item.label}
+                    {t(item.label)}
                   </a>
                 ) : (
                   <button
                     type="button"
-                    onClick={() => openGrowingPlace(item.label)}
+                    onClick={() => openGrowingPlace(t(item.label))}
                     className="group flex w-full items-center gap-3 text-left text-lg font-light text-white/72 transition-colors duration-300 hover:text-white"
                   >
                     <span className="h-px w-0 bg-white/70 transition-all duration-300 group-hover:w-5" />
-                    {item.label}
+                    {t(item.label)}
                   </button>
                 )}
               </li>
@@ -139,7 +147,7 @@ function openGrowingPlace(placeName: string) {
       {/* Botão discreto para toque na direita */}
       <button
         type="button"
-        aria-label="Abrir menu de participação"
+        aria-label={en ? "Open the community menu" : "Abrir menu de participação"}
         aria-expanded={openPanel === "right"}
         onClick={() =>
           setOpenPanel(openPanel === "right" ? null : "right")
@@ -163,10 +171,10 @@ function openGrowingPlace(placeName: string) {
         }`}
       >
         <p className="mb-8 text-right text-[10px] uppercase tracking-[0.45em] text-white/45">
-          Participe
+          {en ? "Get involved" : "Participe"}
         </p>
 
-        <nav aria-label="Participe do universo da Lina">
+        <nav aria-label={en ? "Join Lina’s world" : "Participe do universo da Lina"}>
           <ul className="space-y-4">
             {rightItems.map((item) => (
              <li key={item.href}>
@@ -178,16 +186,16 @@ function openGrowingPlace(placeName: string) {
                   onClick={closeEverything}
                   className="group flex items-center justify-end gap-3 text-right text-lg font-light text-white/72 transition-colors duration-300 hover:text-white"
                 >
-                  {item.label}
+                  {t(item.label)}
                   <span className="h-px w-0 bg-white/70 transition-all duration-300 group-hover:w-5" />
                 </a>
               ) : (
                 <button
                   type="button"
-                  onClick={() => openGrowingPlace(item.label)}
+                  onClick={() => openGrowingPlace(t(item.label))}
                   className="group flex w-full items-center justify-end gap-3 text-right text-lg font-light text-white/72 transition-colors duration-300 hover:text-white"
                 >
-                  {item.label}
+                  {t(item.label)}
                   <span className="h-px w-0 bg-white/70 transition-all duration-300 group-hover:w-5" />
                 </button>
               )}
@@ -197,9 +205,10 @@ function openGrowingPlace(placeName: string) {
         </nav>
       </aside>
 
-      <PlatformDock />
+      <PlatformDock en={en} />
 
       <GrowingPlaceModal
+        en={en}
         isOpen={growingPlace !== null}
         placeName={growingPlace ?? undefined}
         onClose={() => setGrowingPlace(null)}

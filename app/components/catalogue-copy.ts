@@ -1,0 +1,46 @@
+const english: Record<string, string> = {
+  "Player da obra": "Media player", "Instrumental com clipe": "Instrumental music video",
+  "Cartaz de Farmar Aura": "Farmar Aura poster", "Cartaz de Punctum Susurri": "Punctum Susurri poster",
+  "Capa de Punctum Susurri": "Punctum Susurri cover",
+  "Assistir": "Watch", "Ouvir": "Listen", "Em breve": "Coming soon", "Da trajetória": "From the archives",
+  "Destaques": "Featured", "Escolher destaque": "Choose a highlight", "Ver ficha": "View details",
+  "Entrar no mundo da Lina": "Enter Lina’s world", "Ficha da obra": "Work details", "Fechar": "Close",
+  "Abrir no YouTube": "Open on YouTube", "Créditos": "Credits", "Galeria": "Gallery", "Ano de lançamento": "Release year",
+  "Ouvir nas plataformas": "Listen on streaming platforms", "Todas as plataformas": "All platforms",
+  "Live Experience · plataformas": "Live Experience · streaming", "Estúdio · plataformas": "Studio version · streaming",
+  "Horror analógico": "Analog horror", "Português e inglês": "Portuguese and English", "Videoclipe": "Music video",
+  "Música": "Music", "Relançamento e clipe em breve": "Re-release and music video coming soon", "Retrospectiva 2025": "2025 retrospective",
+  "Vídeo oficial": "Official video", "Versões do clipe": "Music video versions", "Extras": "Extras",
+  "Versões": "Versions", "Ao vivo": "Live", "Vídeo": "Video", "Especial ao vivo": "Live special",
+  "Registro da apresentação": "Performance recording", "Versão em português": "Portuguese version",
+  "Versão em inglês": "English version", "Versão em japonês": "Japanese version",
+  "Ouvir no player": "Listen in the player", "Versão estendida · 1 h": "Extended version · 1 hr",
+  "Versão original de 2025": "Original 2025 version", "Ouvir a versão original de 2025": "Listen to the original 2025 version",
+  "Versão integral com créditos · 7:24": "Full version with credits · 7:24",
+  "Festival Cut · 4:59 · Legendas em inglês": "Festival Cut · 4:59 · English subtitles",
+  "Trailer vertical": "Vertical trailer", "Teaser AI Film Awards Brasil 2026": "AI Film Awards Brasil 2026 teaser",
+  "Puppet Empire · versão em inglês": "Puppet Empire · English version",
+  "Seleção oficial · AI Film Awards Brasil 2026": "Official selection · AI Film Awards Brasil 2026",
+  "Lina Amai · Música e voz via Suno · Imagens-base via ChatGPT e Nano Banana · Animação via Veo 3 no Flow · Montagem via CapCut.": "Lina Amai · Music and vocals via Suno · Source images via ChatGPT and Nano Banana · Animation via Veo 3 in Flow · Editing via CapCut.",
+  "Pôster de 333 para o AI Film Awards Brasil": "333 poster for AI Film Awards Brasil",
+  "Cartaz da Retrospectiva 2025": "2025 retrospective poster", "Arte do lyric video de Farmar Aura": "Farmar Aura lyric video artwork", "Capa de Farmar Aura": "Farmar Aura cover", "Terminal CRT de HELLO": "HELLO CRT terminal",
+  "SK‑Projects no palco": "SK‑Projects on stage", "Plano aéreo da coreografia": "Overhead view of the choreography",
+  "Às 3:33, uma presença desperta atrás da tela. Entre monitores e estática, ela começa a devolver o olhar.": "At 3:33, a presence awakens behind the screen. Amid monitors and static, she begins to look back.",
+  "Uma probabilidade de extinção vira música. Quanto do futuro cabe em um número?": "The probability of extinction becomes a song. How much of the future can fit into a number?",
+  "Lina Amai e o SK‑Projects levam SUPERNÓS ao palco do AI Brasil Experience.": "Lina Amai and SK‑Projects bring SUPERNÓS to the stage at AI Brasil Experience.",
+  "Visto de cima, um círculo de mãos se fecha ao redor de Lina enquanto uma linha vermelha atravessa seu rosto.": "Seen from above, a circle of hands closes around Lina as a red line crosses her face.",
+  "Ouça a versão original de HELLO, lançada em 2025. A música será relançada em breve junto com o novo videoclipe.": "Listen to the original 2025 release of HELLO. The song will be re-released soon alongside a new music video.",
+  "Próximo lançamento de Lina Amai.": "An upcoming release by Lina Amai.",
+  "Se o medo pode ter um número, qual é a probabilidade da esperança?": "If fear can have a number, what is the probability of hope?",
+  "Lyric video de Farmar Aura, de Lina Amai.": "The lyric video for Farmar Aura by Lina Amai.",
+  "Luz no Código, da coleção Acordei de Mim.": "Luz no Código, from the Acordei de Mim collection.",
+  "Organism, da coleção Acordei de Mim.": "Organism, from the Acordei de Mim collection.",
+  "Uma retrospectiva do primeiro ano da Lina Amai.": "A look back at Lina Amai’s first year.",
+  "Faixa instrumental de Lina Amai.": "An instrumental track by Lina Amai.",
+};
+
+export function catalogueCopy(en: boolean, text: string) {
+  if (!en) return text;
+  if (text.endsWith(", de Lina Amai.")) return text.replace(", de Lina Amai.", " by Lina Amai.");
+  return english[text] ?? text;
+}

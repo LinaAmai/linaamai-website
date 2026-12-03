@@ -1,6 +1,7 @@
 import StructuredData from "./components/StructuredData";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { lina } from "./data/lina";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,15 +15,22 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://linaamai.com"),
+  metadataBase: new URL(lina.officialWebsite),
 
   title: {
-    default: "Lina Amai",
+    default: "Lina Amai | AI idol brasileira e cantora virtual",
     template: "%s | Lina Amai",
   },
 
-  description:
-    "Site oficial de Lina Amai, AI Idol, artista musical e presença digital brasileira que conecta pessoas por meio da música, da arte e da inteligência artificial.",
+  description: lina.description,
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: "Lina Amai",
+    title: "Lina Amai | AI idol brasileira e cantora virtual",
+    description: lina.description,
+    images: [{ url: lina.image, alt: "Lina Amai" }],
+  },
 
   alternates: {
     canonical: "/",
@@ -39,7 +47,7 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="h-[100dvh] overflow-hidden">
+      <body className="min-h-[100dvh]">
         <StructuredData />
         {children}
       </body>
