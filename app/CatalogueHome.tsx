@@ -16,6 +16,9 @@ export default function CatalogueHome({ en = false }: { en?: boolean }) {
           <a href="#ouvir">{en ? "Listen" : "Ouvir"}</a>
           <a href="#agenda">{en ? "Events" : "Agenda"}</a>
           <a href="#portfolio">{en ? "Portfolio" : "Portfólio"}</a>
+          <Link className={styles.worldLink} href={en ? "/en/immersion" : "/imersao"}>
+            {en ? "Lina’s world" : "Mundo da Lina"}
+          </Link>
           <span className={styles.languages}>
             <Link href="/" hrefLang="pt-BR" aria-current={!en ? "page" : undefined} lang="pt-BR" aria-label="Português">PT</Link>
             <Link href="/en" hrefLang="en" aria-current={en ? "page" : undefined} lang="en" aria-label="English">EN</Link>
@@ -26,26 +29,35 @@ export default function CatalogueHome({ en = false }: { en?: boolean }) {
         <h1 className="sr-only">{en ? "Lina Amai — Brazilian AI idol and virtual singer" : "Lina Amai — AI idol brasileira e cantora virtual"}</h1>
         <Catalogue en={en} />
         <div className={styles.infoGrid}>
-          <section id="agenda">
+          <section id="agenda" className={styles.agenda}>
             <h2>{en ? "Events" : "Agenda"}</h2>
-            <article>
-              <p className={styles.accent}>{en ? "Dec 7–10, 2026 · Pinheiro, Maranhão" : "7 a 10 dez 2026 · Pinheiro, Maranhão"}</p>
-              <h3>333 · 3º Baixada Festival de Cinema</h3>
-              <p>{en ? "Official selection. The screening date and time will be announced." : "Seleção oficial. Dia e horário da exibição a anunciar."}</p>
-            </article>
-            <article>
-              <p className={styles.accent}>{en ? "Dec 18, 2026 to Jan 3, 2027 · Rio de Janeiro" : "18 dez 2026 a 3 jan 2027 · Rio de Janeiro"}</p>
-              <h3>{en ? "333 at Petrobras Futuro" : "333 na mostra Petrobras Futuro"}</h3>
-              <p>{en ? "Festival cut screening, invited by Formas Breves." : "Exibição do corte de festival a convite da mostra Formas Breves."}</p>
-            </article>
+            <div className={styles.eventCards}>
+              <article>
+                <p className={styles.accent}>{en ? "Dec 7–10, 2026 · Pinheiro, Maranhão" : "7 a 10 dez 2026 · Pinheiro, Maranhão"}</p>
+                <h3>333 · 3º Baixada Festival de Cinema</h3>
+                <p>{en ? "Official selection. The screening date and time will be announced." : "Seleção oficial. Dia e horário da exibição a anunciar."}</p>
+              </article>
+              <article>
+                <p className={styles.accent}>{en ? "Dec 18, 2026 to Jan 3, 2027 · Rio de Janeiro" : "18 dez 2026 a 3 jan 2027 · Rio de Janeiro"}</p>
+                <h3>333 · VIII Festival Formas Breves</h3>
+                <p><strong>{en ? "Petrobras Futuro exhibition" : "Mostra Petrobras Futuro"}</strong></p>
+                <p>{en ? "Festival cut screening, invited by Formas Breves." : "Exibição do corte de festival a convite da mostra Formas Breves."}</p>
+              </article>
+            </div>
           </section>
           <section id="portfolio">
             <h2>{en ? "Portfolio" : "Portfólio"}</h2>
             <article>
+              <p className={styles.accent}>{en ? "Nov 26, 2026 · Online screening" : "26 de novembro de 2026 · Mostra online"}</p>
+              <h3>333 · VIII Festival Formas Breves</h3>
+            </article>
+            <article>
+              <p className={styles.accent}>{en ? "Nov 6–8, 2026 · São Paulo" : "6 a 8 de novembro de 2026 · São Paulo"}</p>
               <h3>333 · AI Film Awards Brasil 2026</h3>
               <p>{en ? "Official selection in the AI Generated Music Video category at Itaú Cultural." : "Seleção oficial na categoria AI Generated Music Video, no Itaú Cultural."}</p>
             </article>
             <article>
+              <p className={styles.accent}>{en ? "Oct 28–29, 2026 · São Paulo" : "28 e 29 de outubro de 2026 · São Paulo"}</p>
               <h3>SUPERNÓS · AI Brasil Experience</h3>
               <p>{en ? "Live premiere with SK‑Projects at Anhembi." : "Estreia ao vivo com SK‑Projects, no Anhembi."}</p>
             </article>

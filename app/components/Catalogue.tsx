@@ -1,9 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { highlights, shelves, works } from "../data/catalogue";
+import { acordeiCollection, highlights, shelves, watchCategories, works } from "../data/catalogue";
 import { catalogueCopy } from "./catalogue-copy";
 import styles from "../catalogue.module.css";
 
@@ -11,8 +10,8 @@ type Mode = keyof typeof shelves;
 
 const rows: { mode: Mode; id: string; title: string }[] = [
   { mode: "watch", id: "assistir", title: "Assistir" },
-  { mode: "listen", id: "ouvir", title: "Ouvir" },
   { mode: "soon", id: "em-breve", title: "Em breve" },
+  { mode: "listen", id: "ouvir", title: "Ouvir" },
   { mode: "extras", id: "trajetoria", title: "Da trajetória" },
 ];
 
@@ -37,6 +36,10 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
     } catch {}
   }, [preview]);
   const [highlight, setHighlight] = useState(highlights[0]);
+  const [paused, setPaused] = useState(false);
+  const [watchCategory, setWatchCategory] = useState("");
+  const [watchYear, setWatchYear] = useState("");
+  const [listenCategory, setListenCategory] = useState("");
   const [selection, setSelection] = useState<{ id: string; mode: Mode }>();
   const [mediaIndex, setMediaIndex] = useState<number>();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -46,8 +49,19 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
   const media = selection?.mode === "listen"
     ? [...(work?.audio ?? []), ...(work?.video ?? [])]
     : [...(work?.video ?? []), ...(work?.audio ?? [])];
+  const mediaArtwork = work?.banner ?? work?.square ?? work?.poster;
   const groups = [...new Set(media.map((item) => item.group))];
   const playing = mediaIndex === undefined ? undefined : media[mediaIndex];
+
+  useEffect(() => {
+    if (paused || selection) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const timer = window.setTimeout(() => {
+      if (reducedMotion.matches) return;
+      setHighlight(highlights[(highlights.indexOf(highlight) + 1) % highlights.length]);
+    }, 7000);
+    return () => window.clearTimeout(timer);
+  }, [highlight, paused, selection]);
 
   function updateDraft(change: Partial<Draft>) {
     if (!selection) return;
@@ -86,6 +100,33 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
     setMediaIndex(showPlayer || mode === "listen" ? 0 : undefined);
   }
 
+  function renderCards(keys: string[], mode: Mode) {
+    if (!keys.length) return <p>{t("Nenhum título encontrado.")}</p>;
+    return (
+      <div className={styles.cards}>
+        {keys.map((key) => {
+          const item = works[key];
+          const source = mode === "listen" ? item.square ?? item.poster : item.poster;
+          const cover = (mode === "listen" ? drafts[key]?.square : undefined)
+            ?? (source === undefined ? undefined : artwork(source));
+          return (
+            <button className={styles.card} key={key} onClick={() => openWork(key, mode)}>
+              <span className={mode === "listen" ? styles.square : mode === "extras" || mode === "soon" || item.portraitPoster || typeof item.poster === "number" ? styles.poster : styles.landscape}>
+                {cover
+                  ? <Image src={cover} unoptimized={cover.startsWith("data:")} alt="" fill sizes="(max-width: 640px) 44vw, 240px" />
+                  : <span className={styles.pendingArtwork} aria-hidden="true">{item.title}</span>}
+              </span>
+              <span className={styles.cardCopy}>
+                <strong>{item.title}</strong>
+                <span>{t(mode === "listen" && key === "hello" ? "Versão original de 2025" : item.label)}</span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    );
+  }
+
   return (
     <>
       <section className={styles.hero} aria-label={t("Destaques")}>
@@ -104,46 +145,80 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
           <p>{drafts[highlight]?.[en ? "descriptionEn" : "description"] || t(featured.description)}</p>
           <div className={styles.actions}>
             {featured.video && (
-              <button className={styles.primary} onClick={() => openWork(highlight, "watch", true)}>{t("Assistir")}</button>
+              <button className={styles.primary} onClick={() => openWork(highlight, "watch", true)}>{t(highlight === "hello" ? "Ver teaser" : "Assistir")}</button>
             )}
             {featured.audio && (
               <button className={styles.primary} onClick={() => openWork(highlight, "listen", true)}>{t("Ouvir")}</button>
             )}
             <button className={styles.button} onClick={() => openWork(highlight, "watch")}>{t("Ver ficha")}</button>
-            <Link className={styles.button} href={en ? "/en/immersion" : "/imersao"}>{t("Entrar no mundo da Lina")}</Link>
           </div>
         </div>
         <div className={styles.highlights} aria-label={t("Escolher destaque")}>
           {highlights.map((id) => (
             <button key={id} aria-pressed={highlight === id} onClick={() => setHighlight(id)}>{works[id].title}</button>
           ))}
+          <button aria-pressed={paused} onClick={() => setPaused(!paused)}>{t("Pausar rotação")}</button>
         </div>
       </section>
 
       {rows.map(({ mode, id, title }) => (
         <section className={styles.shelf} key={id} id={id}>
           <h2>{t(title)}</h2>
-          <div className={styles.cards}>
-            {shelves[mode].map((key) => {
-              const item = works[key];
-              const source = mode === "listen" ? item.square ?? item.poster : item.poster;
-              const cover = (mode === "listen" ? drafts[key]?.square : undefined)
-                ?? (source === undefined ? undefined : artwork(source));
-              return (
-                <button className={styles.card} key={key} onClick={() => openWork(key, mode)}>
-                  <span className={mode === "listen" ? styles.square : mode === "extras" || mode === "soon" || item.portraitPoster || typeof item.poster === "number" ? styles.poster : styles.landscape}>
-                    {cover
-                      ? <Image src={cover} unoptimized={cover.startsWith("data:")} alt="" fill sizes="(max-width: 640px) 44vw, 240px" />
-                      : <span className={styles.pendingArtwork} aria-hidden="true">{item.title}</span>}
-                  </span>
-                  <span className={styles.cardCopy}>
-                    <strong>{item.title}</strong>
-                    <span>{t(mode === "listen" && key === "hello" ? "Versão original de 2025" : item.label)}</span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+          {renderCards(mode === "listen" ? shelves.listen.slice(0, 12) : shelves[mode], mode)}
+          {mode === "watch" && (
+            <details className={styles.browse}>
+              <summary>{t("Explorar todos os vídeos")}</summary>
+              <div className={styles.filters}>
+                <label>{t("Categoria")}
+                  <select value={watchCategory} onChange={(event) => setWatchCategory(event.target.value)}>
+                    <option value="">{t("Todas")}</option>
+                    {[...new Set(Object.values(watchCategories).flat())].map((category) => (
+                      <option key={category} value={category}>{t(category)}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>{t("Ano")}
+                  <select value={watchYear} onChange={(event) => setWatchYear(event.target.value)}>
+                    <option value="">{t("Todos")}</option>
+                    {[...new Set(shelves.watch.map((key) => works[key].year).filter(Boolean))].map((year) => (
+                      <option key={year}>{year}</option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              {renderCards(shelves.watch.filter((key) =>
+                (!watchCategory || watchCategories[key]?.includes(watchCategory)) &&
+                (!watchYear || String(works[key].year) === watchYear)
+              ), mode)}
+            </details>
+          )}
+          {mode === "listen" && (
+            <details className={styles.browse}>
+              <summary>{t("Explorar a discografia")}</summary>
+              <div className={styles.filters}>
+                <label>{t("Coleções e faixas")}
+                  <select value={listenCategory} onChange={(event) => setListenCategory(event.target.value)}>
+                    <option value="">{t("Todas as faixas")}</option>
+                    <option value="acordei">Acordei de Mim</option>
+                    <option value="other">{t("Outras faixas")}</option>
+                  </select>
+                </label>
+              </div>
+              {listenCategory === "acordei" ? (
+                <ol className={styles.trackList}>
+                  {acordeiCollection.map((key) => (
+                    <li key={key}>
+                      <strong>{works[key].title}</strong>
+                      <div>
+                        <button className={styles.button} onClick={() => openWork(key, "listen")}>{t("Ouvir")}</button>
+                        {works[key].video && <button className={styles.button} onClick={() => openWork(key, "watch", true)}>{t("Assistir ao clipe")}</button>}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              ) : renderCards(shelves.listen.filter((key) => listenCategory !== "other" || !acordeiCollection.includes(key)), mode)}
+            </details>
+          )}
         </section>
       ))}
 
@@ -173,17 +248,27 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
               {groups.map((group) => (
                 <section key={group}>
                   <h3>{t(group)}</h3>
-                  <div className={styles.actions}>
+                  <div className={styles.mediaChoices}>
                     {media.map((item, index) => item.group === group && (
-                      <button key={item.id} className={styles.button} aria-pressed={mediaIndex === index} onClick={() => setMediaIndex(index)}>
-                        {t(item.title)}
+                      <button key={item.id} className={styles.mediaChoice} aria-pressed={mediaIndex === index} onClick={() => setMediaIndex(index)}>
+                        <span className={styles.mediaThumbnail} style={mediaArtwork === undefined ? undefined : { backgroundImage: `url(${artwork(mediaArtwork)})` }}>
+                          <Image
+                            src={`https://i.ytimg.com/vi/${item.id}/mqdefault.jpg`}
+                            alt=""
+                            width={320}
+                            height={180}
+                            unoptimized
+                            onError={(event) => { event.currentTarget.hidden = true; }}
+                          />
+                        </span>
+                        <span>{t(item.title)}</span>
                       </button>
                     ))}
                   </div>
                 </section>
               ))}
               {playing && (
-                <section aria-label={t("Player da obra")}>
+                <section className={playing.vertical ? styles.verticalPlayer : undefined} aria-label={t("Player da obra")}>
                   <iframe
                     className={playing.vertical ? styles.vertical : undefined}
                     title={t(playing.title)}
