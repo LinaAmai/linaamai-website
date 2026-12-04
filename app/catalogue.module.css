@@ -492,3 +492,59 @@
 @media (max-width: 40rem) {
   .hero { padding-top: 10rem; }
 }
+
+.mediaChoices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+  gap: .75rem;
+  margin-top: .6rem;
+}
+
+.mediaChoice {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-align: left;
+  background: #241922;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  cursor: pointer;
+}
+
+.mediaChoice:hover, .mediaChoice[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+.mediaChoice[aria-pressed="true"] > span:last-child {
+  color: #200c15;
+  background: var(--accent);
+}
+
+.mediaChoice > span:last-child {
+  width: 100%;
+  flex: 1;
+  padding: .55rem .65rem;
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.mediaThumbnail {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #3e1b2b center / cover;
+}
+
+.mediaThumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.verticalPlayer {
+  text-align: center;
+}
+
+.detailBody iframe.vertical {
+  margin-inline: auto;
+}

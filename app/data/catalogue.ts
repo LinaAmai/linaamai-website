@@ -356,13 +356,13 @@ export const acordeiCollection = [
 
 for (const key of acordeiCollection) works[key].year ??= 2026;
 
-export const watchCategories: Record<string, string> = {
-  "333": "Horror analógico",
-  pdoom: "Videoclipe",
-  supernos: "Ao vivo",
-  vicio: "Videoclipe",
-  farmarAura: "Lyric video",
-  punctum: "Instrumental com clipe",
-  luzNoCodigo: "Videoclipe",
-  organism: "Videoclipe",
+export const watchCategories: Record<string, string[]> = {
+  "333": ["Horror analógico", "Videoclipe"],
+  pdoom: ["Videoclipe"],
+  supernos: ["Ao vivo"],
+  vicio: ["Videoclipe"],
+  farmarAura: ["Lyric video"],
+  punctum: ["Instrumental com clipe"],
+  luzNoCodigo: ["Videoclipe"],
+  organism: ["Videoclipe"],
 };

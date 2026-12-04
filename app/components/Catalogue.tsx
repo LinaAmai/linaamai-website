@@ -49,6 +49,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
   const media = selection?.mode === "listen"
     ? [...(work?.audio ?? []), ...(work?.video ?? [])]
     : [...(work?.video ?? []), ...(work?.audio ?? [])];
+  const mediaArtwork = work?.banner ?? work?.square ?? work?.poster;
   const groups = [...new Set(media.map((item) => item.group))];
   const playing = mediaIndex === undefined ? undefined : media[mediaIndex];
 
@@ -163,7 +164,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
       {rows.map(({ mode, id, title }) => (
         <section className={styles.shelf} key={id} id={id}>
           <h2>{t(title)}</h2>
-          {renderCards(shelves[mode].slice(0, 8), mode)}
+          {renderCards(mode === "listen" ? shelves.listen.slice(0, 12) : shelves[mode], mode)}
           {mode === "watch" && (
             <details className={styles.browse}>
               <summary>{t("Explorar todos os vídeos")}</summary>
@@ -171,7 +172,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
                 <label>{t("Categoria")}
                   <select value={watchCategory} onChange={(event) => setWatchCategory(event.target.value)}>
                     <option value="">{t("Todas")}</option>
-                    {[...new Set(Object.values(watchCategories))].map((category) => (
+                    {[...new Set(Object.values(watchCategories).flat())].map((category) => (
                       <option key={category} value={category}>{t(category)}</option>
                     ))}
                   </select>
@@ -186,7 +187,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
                 </label>
               </div>
               {renderCards(shelves.watch.filter((key) =>
-                (!watchCategory || watchCategories[key] === watchCategory) &&
+                (!watchCategory || watchCategories[key]?.includes(watchCategory)) &&
                 (!watchYear || String(works[key].year) === watchYear)
               ), mode)}
             </details>
@@ -247,17 +248,27 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
               {groups.map((group) => (
                 <section key={group}>
                   <h3>{t(group)}</h3>
-                  <div className={styles.actions}>
+                  <div className={styles.mediaChoices}>
                     {media.map((item, index) => item.group === group && (
-                      <button key={item.id} className={styles.button} aria-pressed={mediaIndex === index} onClick={() => setMediaIndex(index)}>
-                        {t(item.title)}
+                      <button key={item.id} className={styles.mediaChoice} aria-pressed={mediaIndex === index} onClick={() => setMediaIndex(index)}>
+                        <span className={styles.mediaThumbnail} style={mediaArtwork === undefined ? undefined : { backgroundImage: `url(${artwork(mediaArtwork)})` }}>
+                          <Image
+                            src={`https://i.ytimg.com/vi/${item.id}/mqdefault.jpg`}
+                            alt=""
+                            width={320}
+                            height={180}
+                            unoptimized
+                            onError={(event) => { event.currentTarget.hidden = true; }}
+                          />
+                        </span>
+                        <span>{t(item.title)}</span>
                       </button>
                     ))}
                   </div>
                 </section>
               ))}
               {playing && (
-                <section aria-label={t("Player da obra")}>
+                <section className={playing.vertical ? styles.verticalPlayer : undefined} aria-label={t("Player da obra")}>
                   <iframe
                     className={playing.vertical ? styles.vertical : undefined}
                     title={t(playing.title)}
