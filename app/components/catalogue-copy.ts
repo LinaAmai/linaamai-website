@@ -1,4 +1,12 @@
 const english: Record<string, string> = {
+  "Primeiro teaser": "First teaser", "Ver teaser": "Watch teaser", "Pausar rotação": "Pause rotation",
+  "Explorar todos os vídeos": "Explore all videos", "Explorar a discografia": "Explore the discography",
+  "Categoria": "Category", "Ano": "Year", "Todas": "All", "Todos": "All",
+  "Coleções e faixas": "Collections and tracks", "Todas as faixas": "All tracks", "Outras faixas": "Other tracks",
+  "Assistir ao clipe": "Watch music video", "Nenhum título encontrado.": "No titles found.",
+  "Retrospectiva 2026 · Em breve": "2026 retrospective · Coming soon",
+  "A retrospectiva do ano em que Lina chegou aos palcos e às mostras de cinema.": "A look back at the year Lina reached stages and film exhibitions.",
+
   "Player da obra": "Media player", "Instrumental com clipe": "Instrumental music video",
   "Cartaz de Farmar Aura": "Farmar Aura poster", "Cartaz de Punctum Susurri": "Punctum Susurri poster",
   "Capa de Punctum Susurri": "Punctum Susurri cover",

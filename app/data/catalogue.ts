@@ -139,6 +139,7 @@ const featuredWorks: Record<string, Work> = {
     "poster": 8,
     "label": "Relançamento e clipe em breve",
     "description": "Ouça a versão original de HELLO, lançada em 2025. A música será relançada em breve junto com o novo videoclipe.",
+    video: [{ id: "DHjSv0jgCrg", title: "Primeiro teaser", group: "Extras", vertical: true }],
     "audio": [
       {
         "id": "fcMzyMQDd18",
@@ -192,6 +193,7 @@ const featuredWorks: Record<string, Work> = {
     gallery: [["punctum-poster", "Cartaz de Punctum Susurri"], ["punctum-square", "Capa de Punctum Susurri"]],
   },
   luzNoCodigo: {
+    year: 2026,
     title: "Luz no Código",
     banner: "luz-no-codigo",
     poster: "luz-no-codigo-poster",
@@ -209,6 +211,11 @@ const featuredWorks: Record<string, Work> = {
     label: "Vídeo oficial",
     description: "Organism, da coleção Acordei de Mim.",
     video: [video("zjf11L7fAKI", "Organism", "Vídeo")],
+  },
+  retrospectiva2026: {
+    title: "O ano em que Lina Amai saiu das telas",
+    label: "Retrospectiva 2026 · Em breve",
+    description: "A retrospectiva do ano em que Lina chegou aos palcos e às mostras de cinema.",
   },
   retrospectiva: {
     title: "O ano em que Lina Amai nasceu",
@@ -333,11 +340,29 @@ for (const [key, slugs] of Object.entries(releases)) {
   });
 }
 
-export const highlights = ["333", "pdoom", "supernos", "vicio", "hello"];
+export const highlights = ["333", "pdoom", "supernos", "vicio", "organism", "hello"];
 
 export const shelves = {
   watch: ["333", "pdoom", "supernos", "vicio", "farmarAura", "punctum", "luzNoCodigo", "organism"],
   listen: ["hello", "vicio", "pdoom", "supernos", "333", "farmarAura", "punctum", "luzNoCodigo", "organism", ...tracks.map(([key]) => key)],
-  soon: ["hello", "phope", "infinityPulse"],
+  soon: ["hello", "phope", "infinityPulse", "retrospectiva2026"],
   extras: ["retrospectiva"],
+};
+
+export const acordeiCollection = [
+  "acordei", "mais", "sementina", "coracoes", "desperte", "raros", "eterna", "olhos",
+  "luzNoCodigo", "organism", "punctum",
+];
+
+for (const key of acordeiCollection) works[key].year ??= 2026;
+
+export const watchCategories: Record<string, string> = {
+  "333": "Horror analógico",
+  pdoom: "Videoclipe",
+  supernos: "Ao vivo",
+  vicio: "Videoclipe",
+  farmarAura: "Lyric video",
+  punctum: "Instrumental com clipe",
+  luzNoCodigo: "Videoclipe",
+  organism: "Videoclipe",
 };
