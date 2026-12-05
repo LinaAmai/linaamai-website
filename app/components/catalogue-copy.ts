@@ -1,4 +1,5 @@
 const english: Record<string, string> = {
+  "Versão de estúdio": "Studio version", "Ouvir a versão de estúdio": "Listen to the studio version",
   "Primeiro teaser": "First teaser", "Ver teaser": "Watch teaser", "Pausar rotação": "Pause rotation",
   "Explorar todos os vídeos": "Explore all videos", "Explorar a discografia": "Explore the discography",
   "Categoria": "Category", "Ano": "Year", "Todas": "All", "Todos": "All",

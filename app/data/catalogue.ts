@@ -116,6 +116,14 @@ const featuredWorks: Record<string, Work> = {
     ],
     "square": "5sq"
   },
+  supernosEstudio: {
+    title: "SUPERNÓS",
+    year: 2026,
+    square: "supernos-estudio",
+    label: "Versão de estúdio",
+    description: "SUPERNÓS, de Lina Amai.",
+    audio: [video("wz9lRkFGa3s", "Ouvir a versão de estúdio", "Ouvir")],
+  },
   "vicio": {
     year: 2026,
     "title": "Vício em Mim",
@@ -275,6 +283,7 @@ export const works: Record<string, Work> = {
 };
 
 const releases: Record<string, string[]> = {
+  supernosEstudio: ["superns"],
   "333": [
     "333"
   ],
@@ -344,7 +353,7 @@ export const highlights = ["333", "pdoom", "supernos", "vicio", "organism", "hel
 
 export const shelves = {
   watch: ["333", "pdoom", "supernos", "vicio", "farmarAura", "punctum", "luzNoCodigo", "organism"],
-  listen: ["hello", "vicio", "pdoom", "supernos", "333", "farmarAura", "punctum", "luzNoCodigo", "organism", ...tracks.map(([key]) => key)],
+  listen: ["hello", "vicio", "pdoom", "supernosEstudio", "supernos", "333", "farmarAura", "punctum", "luzNoCodigo", "organism", ...tracks.map(([key]) => key)],
   soon: ["hello", "phope", "infinityPulse", "retrospectiva2026"],
   extras: ["retrospectiva"],
 };
