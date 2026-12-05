@@ -117,6 +117,7 @@ const featuredWorks: Record<string, Work> = {
     "square": "5sq"
   },
   supernosEstudio: {
+    banner: "supernos-estudio-banner",
     title: "SUPERNÓS",
     year: 2026,
     square: "supernos-estudio",
