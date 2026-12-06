@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
+  const [isEnglish, setIsEnglish] = useState(false);
 
   useEffect(() => {
+    setIsEnglish(document.documentElement.lang.startsWith("en"));
     const updateVisibility = () => setVisible(window.scrollY > 520);
     updateVisibility();
     window.addEventListener("scroll", updateVisibility, { passive: true });
@@ -17,11 +19,12 @@ export default function BackToTop() {
   return (
     <button
       type="button"
-      aria-label={document.documentElement.lang.startsWith("en") ? "Back to top" : "Voltar ao topo"}
+      aria-label={isEnglish ? "Back to top" : "Voltar ao topo"}
       title={document.documentElement.lang.startsWith("en") ? "Back to top" : "Voltar ao topo"}
       onClick={() => {
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
+        if (reduceMotion) window.scrollTo(0, 0);
+        else window.scrollTo({ top: 0, behavior: "smooth" });
       }}
       style={{
         position: "fixed",
