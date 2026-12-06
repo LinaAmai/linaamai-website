@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Catalogue from "./components/Catalogue";
+import InstallAppButton from "./components/InstallAppButton";
 import { lina } from "./data/lina";
 import styles from "./catalogue.module.css";
 
@@ -16,6 +17,7 @@ export default function CatalogueHome({ en = false }: { en?: boolean }) {
           <a href="#ouvir">{en ? "Listen" : "Ouvir"}</a>
           <a href="#agenda">{en ? "Events" : "Agenda"}</a>
           <a href="#portfolio">{en ? "Portfolio" : "Portfólio"}</a>
+          <InstallAppButton en={en} className={styles.installApp} />
           <Link className={styles.worldLink} href={en ? "/en/immersion" : "/imersao"}>
             {en ? "Lina’s world" : "Mundo da Lina"}
           </Link>
