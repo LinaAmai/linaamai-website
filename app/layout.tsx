@@ -1,5 +1,5 @@
 import StructuredData from "./components/StructuredData";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { lina } from "./data/lina";
 import "./globals.css";
@@ -14,14 +14,26 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  themeColor: "#100b10",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(lina.officialWebsite),
-
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "Lina Amai",
+    statusBarStyle: "black-translucent",
+  },
+  icons: {
+    icon: "/icons/lina-app.svg",
+    apple: "/icons/lina-app.svg",
+  },
   title: {
     default: "Lina Amai | AI idol brasileira e cantora virtual",
     template: "%s | Lina Amai",
   },
-
   description: lina.description,
   openGraph: {
     type: "website",
@@ -31,7 +43,6 @@ export const metadata: Metadata = {
     description: lina.description,
     images: [{ url: lina.image, alt: "Lina Amai" }],
   },
-
   alternates: {
     canonical: "/",
   },
