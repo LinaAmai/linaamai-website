@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "Lina Amai",
+  "short_name": "Lina Amai",
+  "description": "Entre no universo de Lina Amai: filmes, videoclipes, músicas e histórias.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#100b10",
+  "theme_color": "#100b10",
+  "categories": [
+    "music",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "/icons/lina-app.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
