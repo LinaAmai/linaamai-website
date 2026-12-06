@@ -1,4 +1,9 @@
 const english: Record<string, string> = {
+  "Pré-venda": "Pre-order", "Bonequinha": "Figurine",
+  "A Lina virou bonequinha!": "Meet the Lina Amai figurine!",
+  "Conhecer a bonequinha": "Explore the figurine",
+  "R$ 299 à vista via Pix + frete até 31/12/2026 ou até a venda das primeiras 20 unidades. Todas são numeradas e acompanham certificado.": "R$ 299 via Pix + shipping through December 31, 2026, or until the first 20 units are sold. Every figurine is numbered and comes with a certificate.",
+
   "Versão de estúdio": "Studio version", "Ouvir a versão de estúdio": "Listen to the studio version",
   "Primeiro teaser": "First teaser", "Ver teaser": "Watch teaser", "Pausar rotação": "Pause rotation",
   "Explorar todos os vídeos": "Explore all videos", "Explorar a discografia": "Explore the discography",

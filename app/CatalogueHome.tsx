@@ -19,6 +19,7 @@ export default function CatalogueHome({ en = false }: { en?: boolean }) {
           <Link className={styles.worldLink} href={en ? "/en/immersion" : "/imersao"}>
             {en ? "Lina’s world" : "Mundo da Lina"}
           </Link>
+          <Link className={styles.worldLink} href={en ? "/en/shop" : "/loja"}>{en ? "Shop" : "Loja"}</Link>
           <span className={styles.languages}>
             <Link href="/" hrefLang="pt-BR" aria-current={!en ? "page" : undefined} lang="pt-BR" aria-label="Português">PT</Link>
             <Link href="/en" hrefLang="en" aria-current={en ? "page" : undefined} lang="en" aria-label="English">EN</Link>

@@ -548,3 +548,108 @@
 .detailBody iframe.vertical {
   margin-inline: auto;
 }
+
+.dollArt {
+  aspect-ratio: 0.78;
+  background: url("/catalogo/bonequinha.webp") right center / auto 100% no-repeat;
+  border-radius: .8rem;
+}
+
+.shopHero {
+  background: #16080c;
+}
+
+.shopHero .dollArt {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -2;
+  max-width: 46%;
+  width: auto;
+  border-radius: 0;
+  mask-image: linear-gradient(to right, transparent, black 14%);
+}
+
+.shopHero h2 {
+  font-size: clamp(2.6rem, 6vw, 5rem);
+}
+
+.shop {
+  padding: 1.5rem var(--gutter) 4rem;
+  background: radial-gradient(ellipse at top right, #361019, #100b10 62%);
+}
+
+.shopNav {
+  display: flex;
+  justify-content: space-between;
+  max-width: 72rem;
+  margin: 0 auto 2rem;
+}
+
+.shopLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: clamp(1.25rem, 5vw, 4rem);
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.shopCopy h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 750;
+  letter-spacing: -.06em;
+  line-height: 1;
+  margin: .45rem 0 1rem;
+}
+
+.shopCopy h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.shopOffer, .shopOrder {
+  margin-top: 1.5rem;
+}
+
+.shopOffer {
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  padding: 1rem;
+  background: #28141b;
+}
+
+.shopPrice {
+  display: inline-block;
+  font-size: 2rem;
+  margin-right: .3rem;
+}
+
+.shopOrder ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+  margin-block: .65rem 1rem;
+}
+
+.shopOrder li, .shopOrder details p {
+  margin-bottom: .5rem;
+}
+
+.shopOrder details p:first-of-type {
+  margin-top: .65rem;
+}
+
+@media (max-width: 48rem) {
+  .shopLayout { grid-template-columns: 1fr; }
+  .shopLayout .dollArt { width: min(65vw, 20rem); margin-inline: auto; }
+  .shopHero .dollArt { opacity: .72; }
+}
+
+@media (max-width: 40rem) {
+  .shopHero { padding-top: max(16rem, 57vw); }
+  .shopHero .dollArt {
+    inset: 7rem 0 auto auto;
+    width: min(52vw, 17rem);
+    max-width: none;
+    opacity: 1;
+  }
+}

@@ -29,6 +29,11 @@ function video(id: string, title: string, group = "Videoclipe"): Media {
 }
 
 const featuredWorks: Record<string, Work> = {
+  bonequinha: {
+    title: "Bonequinha",
+    label: "Pré-venda",
+    description: "R$ 299 à vista via Pix + frete até 31/12/2026 ou até a venda das primeiras 20 unidades. Todas são numeradas e acompanham certificado.",
+  },
   "333": {
     year: 2026,
     "title": "333",
@@ -350,7 +355,7 @@ for (const [key, slugs] of Object.entries(releases)) {
   });
 }
 
-export const highlights = ["333", "pdoom", "supernos", "vicio", "organism", "hello"];
+export const highlights = ["bonequinha", "333", "pdoom", "supernos", "vicio", "organism", "hello"];
 
 export const shelves = {
   watch: ["333", "pdoom", "supernos", "vicio", "farmarAura", "punctum", "luzNoCodigo", "organism"],

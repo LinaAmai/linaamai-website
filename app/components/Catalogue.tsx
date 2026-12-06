@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { acordeiCollection, highlights, shelves, watchCategories, works } from "../data/catalogue";
 import { catalogueCopy } from "./catalogue-copy";
@@ -45,6 +46,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
   const featured = works[highlight];
+  const isShopHighlight = highlight === "bonequinha";
   const work = selection && works[selection.id];
   const media = selection?.mode === "listen"
     ? [...(work?.audio ?? []), ...(work?.video ?? [])]
@@ -129,7 +131,8 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
 
   return (
     <>
-      <section className={styles.hero} aria-label={t("Destaques")}>
+      <section className={`${styles.hero} ${isShopHighlight ? styles.shopHero : ""}`} aria-label={t("Destaques")}>
+        {isShopHighlight && <div className={styles.dollArt} aria-hidden="true" />}
         {featured.banner !== undefined && <Image
           key={featured.banner}
           src={artwork(featured.banner)}
@@ -141,7 +144,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
         />}
         <div className={styles.heroCopy}>
           <p className={styles.accent}>{t(featured.label)}</p>
-          <h2>{featured.title}</h2>
+          <h2>{isShopHighlight ? t("A Lina virou bonequinha!") : featured.title}</h2>
           <p>{drafts[highlight]?.[en ? "descriptionEn" : "description"] || t(featured.description)}</p>
           <div className={styles.actions}>
             {featured.video && (
@@ -150,12 +153,14 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
             {featured.audio && (
               <button className={styles.primary} onClick={() => openWork(highlight, "listen", true)}>{t("Ouvir")}</button>
             )}
-            <button className={styles.button} onClick={() => openWork(highlight, "watch")}>{t("Ver ficha")}</button>
+            {isShopHighlight
+              ? <Link className={styles.primary} href={en ? "/en/shop" : "/loja"}>{t("Conhecer a bonequinha")}</Link>
+              : <button className={styles.button} onClick={() => openWork(highlight, "watch")}>{t("Ver ficha")}</button>}
           </div>
         </div>
         <div className={styles.highlights} aria-label={t("Escolher destaque")}>
           {highlights.map((id) => (
-            <button key={id} aria-pressed={highlight === id} onClick={() => setHighlight(id)}>{works[id].title}</button>
+            <button key={id} aria-pressed={highlight === id} onClick={() => setHighlight(id)}>{t(works[id].title)}</button>
           ))}
           <button aria-pressed={paused} onClick={() => setPaused(!paused)}>{t("Pausar rotação")}</button>
         </div>
