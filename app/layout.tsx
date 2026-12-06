@@ -1,4 +1,5 @@
 import StructuredData from "./components/StructuredData";
+import BackToTop from "./components/BackToTop";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { lina } from "./data/lina";
@@ -61,6 +62,7 @@ export default function RootLayout({
       <body className="min-h-[100dvh]">
         <StructuredData />
         {children}
+        <BackToTop />
       </body>
     </html>
   );
