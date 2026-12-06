@@ -3,6 +3,7 @@
 import { useState } from "react";
 import PlatformDock from "./PlatformDock";
 import GrowingPlaceModal from "./GrowingPlaceModal";
+import InstallAppButton from "./InstallAppButton";
 
 type OpenPanel = "left" | "right" | null;
 
@@ -202,6 +203,11 @@ function openGrowingPlace(placeName: string) {
             </li>
           ))}
           </ul>
+          <InstallAppButton
+            en={en}
+            onActivate={closeEverything}
+            className="mt-6 flex min-h-11 w-full items-center justify-end gap-3 rounded border border-white/25 px-3 text-right text-base text-white/85 transition-colors hover:border-white/60 hover:text-white"
+          />
         </nav>
       </aside>
 

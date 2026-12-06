@@ -40,7 +40,17 @@
   padding: .45rem .65rem;
 }
 
-.header a:hover, .footer a:hover {
+.installApp {
+  padding: .45rem .65rem;
+  border: 1px solid #755765;
+  border-radius: .45rem;
+  background: #241922;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.header a:hover, .footer a:hover, .header .installApp:hover {
   color: var(--accent);
 }
 
