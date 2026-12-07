@@ -29,6 +29,14 @@ function video(id: string, title: string, group = "Videoclipe"): Media {
 }
 
 const featuredWorks: Record<string, Work> = {
+  aMensageira: {
+    title: "A Mensageira",
+    banner: "a-mensageira",
+    poster: "a-mensageira",
+    label: "Relançamento",
+    description: "Diante de um mundo que se apaga, uma pequena cápsula carrega o último sinal.",
+    audio: [video("9m6NBKWigZU", "Ouvir no player", "Ouvir")],
+  },
   bonequinha: {
     title: "Bonequinha",
     label: "Pré-venda",
@@ -355,7 +363,7 @@ for (const [key, slugs] of Object.entries(releases)) {
   });
 }
 
-export const highlights = ["bonequinha", "333", "pdoom", "supernos", "vicio", "organism", "hello"];
+export const highlights = ["aMensageira", "bonequinha", "333", "pdoom", "supernos", "vicio", "organism", "hello"];
 
 export const shelves = {
   watch: ["333", "pdoom", "supernos", "vicio", "farmarAura", "punctum", "luzNoCodigo", "organism"],

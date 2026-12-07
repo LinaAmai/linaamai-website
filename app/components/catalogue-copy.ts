@@ -1,4 +1,6 @@
 const english: Record<string, string> = {
+  "Relançamento": "Re-release",
+  "Diante de um mundo que se apaga, uma pequena cápsula carrega o último sinal.": "As a world fades away, a small capsule carries its final signal.",
   "Pré-venda": "Pre-order", "Bonequinha": "Figurine",
   "A Lina virou bonequinha!": "Meet the Lina Amai figurine!",
   "Conhecer a bonequinha": "Explore the figurine",
