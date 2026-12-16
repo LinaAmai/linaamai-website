@@ -40,7 +40,8 @@ const featuredWorks: Record<string, Work> = {
   bonequinha: {
     title: "Bonequinha",
     label: "Pré-venda",
-    description: "R$ 299 à vista via Pix + frete até 31/12/2026 ou até a venda das primeiras 20 unidades. Todas são numeradas e acompanham certificado.",
+    banner: "mini-lina",
+    description: "Mini Lina de 15 cm em resina, pintada à mão. Só 50 peças numeradas com certificado. R$ 299 + frete nas primeiras 20 vendas ou até 31/12/2026, o que ocorrer primeiro.",
   },
   "333": {
     year: 2026,
@@ -161,7 +162,10 @@ const featuredWorks: Record<string, Work> = {
     "poster": 8,
     "label": "Relançamento e clipe em breve",
     "description": "Ouça a versão original de HELLO, lançada em 2025. A música será relançada em breve junto com o novo videoclipe.",
-    video: [{ id: "DHjSv0jgCrg", title: "Primeiro teaser", group: "Extras", vertical: true }],
+    video: [
+      { id: "DHjSv0jgCrg", title: "Teaser • Episódio 1", group: "Extras", vertical: true },
+      { id: "4nXTeoVPmrw", title: "Teaser • Episódio 2", group: "Extras", vertical: true },
+    ],
     "audio": [
       {
         "id": "fcMzyMQDd18",
