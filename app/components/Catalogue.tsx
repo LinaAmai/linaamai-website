@@ -132,7 +132,6 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
   return (
     <>
       <section className={`${styles.hero} ${isShopHighlight ? styles.shopHero : ""}`} aria-label={t("Destaques")}>
-        {isShopHighlight && <div className={styles.dollArt} aria-hidden="true" />}
         {featured.banner !== undefined && <Image
           key={featured.banner}
           src={artwork(featured.banner)}
@@ -143,9 +142,10 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
           className={styles.heroImage}
         />}
         <div className={styles.heroCopy}>
-          <p className={styles.accent}>{t(featured.label)}</p>
-          <h2>{isShopHighlight ? t("A Lina virou bonequinha!") : featured.title}</h2>
+          <p className={styles.accent}>{isShopHighlight ? "Lina Amai × Eureka Studio 3D · " : ""}{t(featured.label)}</p>
+          <h2>{isShopHighlight ? t("Sempre morei na sua tela. Agora posso morar no seu mundo?") : featured.title}</h2>
           <p>{drafts[highlight]?.[en ? "descriptionEn" : "description"] || t(featured.description)}</p>
+          {isShopHighlight && <small>{en ? "Illustration • Figurine in production" : "Imagem ilustrativa • Peça em produção"}</small>}
           <div className={styles.actions}>
             {featured.video && (
               <button className={styles.primary} onClick={() => openWork(highlight, "watch", true)}>{t(highlight === "hello" ? "Ver teaser" : "Assistir")}</button>

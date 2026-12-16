@@ -15,11 +15,11 @@ export function Shop({ en = false }: { en?: boolean }) {
         <div className={styles.dollArt} role="img" aria-label={en ? "Lina Amai figurine with microphone and display base" : "Bonequinha Lina Amai com microfone e base"} />
         <div className={styles.shopCopy}>
           <p className={styles.accent}>Lina Amai × Eureka Studio 3D</p>
-          <h1>{en ? "Lina Amai figurine" : "A Lina virou bonequinha!"}</h1>
-          <p>{en ? "15 cm, cast in resin and hand-painted to order. Every figurine is numbered and comes with a certificate." : "15 cm, em resina e pintada à mão sob demanda. Todas as unidades são numeradas e acompanham certificado."}</p>
+          <h1>Mini Lina</h1>
+          <p>{en ? "15 cm, cast in resin and hand-painted to order. Limited to 50 numbered pieces with certificates. Image for illustration only." : "15 cm, em resina e pintada à mão sob demanda. Edição de 50 peças numeradas com certificado. Imagem ilustrativa."}</p>
           <section className={styles.shopOffer}>
             <h2>{en ? "Launch offer" : "Oferta de lançamento"}</h2>
-            <p><strong className={styles.shopPrice}>R$ 299</strong> {en ? "via Pix + shipping" : "à vista via Pix + frete"}</p>
+            <p><strong className={styles.shopPrice}>R$ 299</strong> {en ? "+ shipping" : "+ frete"}</p>
             <p>{en ? "Until December 31, 2026, or until the first 20 units are sold, whichever comes first. Regular price after the offer: R$ 499 + shipping." : "Até 31/12/2026 ou até a venda das primeiras 20 unidades, o que ocorrer primeiro. Após a oferta, R$ 499 + frete."}</p>
           </section>
           <section className={styles.shopOrder}>
@@ -27,15 +27,27 @@ export function Shop({ en = false }: { en?: boolean }) {
             <ol>
               <li>{en ? "Message Eureka Studio 3D with your postal code and desired quantity." : "Chame a Eureka Studio 3D e informe seu CEP e a quantidade desejada."}</li>
               <li>{en ? "Wait for the studio to confirm availability, shipping and the final total before paying." : "Aguarde a confirmação da disponibilidade, do frete e do valor total antes de pagar."}</li>
-              <li>{en ? "Send the shipping details in the studio’s private conversation. The order ships within 35 calendar days after payment confirmation." : "Envie os dados de entrega na conversa privada com o estúdio. O envio é feito em até 35 dias corridos após a confirmação do pagamento."}</li>
+              <li>{en ? "Send the shipping details in the studio’s private conversation. Production takes 35 calendar days after payment. Delivery time is additional." : "Envie os dados de entrega na conversa privada com o estúdio. A produção leva 35 dias corridos após o pagamento. O prazo de entrega é adicional."}</li>
             </ol>
-            <a className={styles.primary} href={studio}>{en ? "Order with Eureka on Instagram" : "Encomendar com a Eureka no Instagram"}</a>
-            <details className={styles.browse}>
-              <summary>{en ? "Payment options after confirmation" : "Formas de pagamento após a confirmação"}</summary>
-              <p>{en ? "Pix to Eureka Studio 3D — Renan Moraes Siqueira (business account). Mobile key: (11) 97178-6801." : "Pix para Eureka Studio 3D — Renan Moraes Siqueira (conta jurídica). Chave celular (11) 97178-6801."}</p>
-              <p>{en ? "For card installments, confirm the link and shipping with the studio. The payment screen shows the installment terms." : "Para parcelar, confirme o link e o frete com o estúdio. Confira as condições de parcelamento na tela de pagamento."}</p>
-              <a className={styles.button} href={payment}>{en ? "Open InfinitePay launch payment link" : "Abrir link InfinitePay da oferta"}</a>
-            </details>
+            <a className={styles.primary} href={studio}>{en ? "Ask Eureka about shipping" : "Consultar frete com a Eureka"}</a>
+            <div className={styles.shopOffer}>
+              <h2>{en ? "After confirming shipping" : "Após confirmar o frete"}</h2>
+              <h3>{en ? "Pay in full via Pix" : "À vista via Pix"}</h3>
+              <p>{en ? "Mobile key" : "Chave celular"} <strong>(11) 97178-6801</strong></p>
+              <p>Renan Moraes Siqueira · Eureka Studio 3D ({en ? "business account" : "conta jurídica"})</p>
+              <h3>{en ? "Card installments with interest" : "Cartão parcelado com juros"}</h3>
+              <p>{en ? "The link covers one R$ 299 figurine. Arrange shipping separately with Eureka. Review interest and the total before paying." : "O link cobre uma miniatura de R$ 299. Combine o frete à parte com a Eureka. Confira os juros e o total antes de pagar."}</p>
+              <a className={styles.button} href={payment} target="_blank" rel="noopener noreferrer">{en ? "Pay in installments via InfinitePay" : "Parcelar com a InfinitePay"}</a>
+            </div>
+            <div className={styles.shopOffer}>
+              <h2>{en ? "Send your receipt" : "Envie o comprovante"}</h2>
+              <p>{en ? "After paying by Pix or card, use one of these private channels." : "Após pagar por Pix ou cartão, envie o comprovante por um destes canais privados."}</p>
+              <ul className={styles.receiptLinks}>
+                <li><a className={styles.textLink} href={studio}>{en ? "Eureka on Instagram · Direct message" : "Instagram da Eureka · Mensagem privada"}</a></li>
+                <li><a className={styles.textLink} href="mailto:linasayuriamai@gmail.com?subject=Mini%20Lina">{en ? "Lina’s email" : "E-mail da Lina"} · linasayuriamai@gmail.com</a></li>
+                <li><a className={styles.textLink} href="https://wa.me/5512991141813">{en ? "Lina’s WhatsApp" : "WhatsApp da Lina"} · +55 (12) 99114-1813</a></li>
+              </ul>
+            </div>
           </section>
         </div>
       </div>
