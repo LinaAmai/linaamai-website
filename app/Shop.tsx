@@ -12,31 +12,36 @@ export function Shop({ en = false }: { en?: boolean }) {
         <Link href={en ? "/loja" : "/en/shop"} hrefLang={en ? "pt-BR" : "en"}>{en ? "PT" : "EN"}</Link>
       </nav>
       <div className={styles.shopLayout}>
-        <div className={styles.dollArt} role="img" aria-label={en ? "Lina Amai figurine with microphone and display base" : "Bonequinha Lina Amai com microfone e base"} />
+        <figure className={styles.productFigure}>
+          <div className={styles.dollArt} role="img" aria-label={en ? "Mini Lina holding a microphone on a black base with a gold Lina Amai nameplate" : "Mini Lina com microfone sobre base preta com plaquinha dourada Lina Amai"} />
+          <figcaption>{en ? "Illustration · Figurine in production" : "Imagem ilustrativa · Peça em produção"}</figcaption>
+        </figure>
         <div className={styles.shopCopy}>
           <p className={styles.accent}>Lina Amai × Eureka Studio 3D</p>
           <h1>Mini Lina</h1>
-          <p>{en ? "15 cm, cast in resin and hand-painted to order. Limited to 50 numbered pieces with certificates. Image for illustration only." : "15 cm, em resina e pintada à mão sob demanda. Edição de 50 peças numeradas com certificado. Imagem ilustrativa."}</p>
+          <p className={styles.edition}>{en ? "Limited edition · 50 pieces" : "Edição limitada · 50 peças"}</p>
+          <p>{en ? "Only 50 figurines of this first design will ever be made. Each 15 cm resin piece is hand-painted, individually numbered and comes with a certificate." : "Só serão produzidas 50 unidades deste primeiro modelo. Cada miniatura de 15 cm é feita em resina, pintada à mão, numerada e acompanhada de certificado."}</p>
           <section className={styles.shopOffer}>
             <h2>{en ? "Launch offer" : "Oferta de lançamento"}</h2>
-            <p><strong className={styles.shopPrice}>R$ 299</strong> {en ? "+ shipping" : "+ frete"}</p>
+            <p><strong className={styles.shopPrice}>R$ 299</strong> {en ? "per figurine" : "por miniatura"}</p>
+            <p className={styles.shipping}><strong>{en ? "Shipping is paid separately." : "Frete pago à parte."}</strong> {en ? "Once your Mini Lina is ready, you’ll agree on the shipping cost with Renan at Eureka Studio 3D and pay it before dispatch." : "Quando a Mini Lina estiver pronta, você combina o valor do frete com o Renan da Eureka Studio 3D e paga antes do envio."}</p>
             <p>{en ? "Until December 31, 2026, or until the first 20 units are sold, whichever comes first. Regular price after the offer: R$ 499 + shipping." : "Até 31/12/2026 ou até a venda das primeiras 20 unidades, o que ocorrer primeiro. Após a oferta, R$ 499 + frete."}</p>
           </section>
           <section className={styles.shopOrder}>
             <h2>{en ? "How to order" : "Como encomendar"}</h2>
             <ol>
-              <li>{en ? "Message Eureka Studio 3D with your postal code and desired quantity." : "Chame a Eureka Studio 3D e informe seu CEP e a quantidade desejada."}</li>
-              <li>{en ? "Wait for the studio to confirm availability, shipping and the final total before paying." : "Aguarde a confirmação da disponibilidade, do frete e do valor total antes de pagar."}</li>
-              <li>{en ? "Send the shipping details in the studio’s private conversation. Production takes 35 calendar days after payment. Delivery time is additional." : "Envie os dados de entrega na conversa privada com o estúdio. A produção leva 35 dias corridos após o pagamento. O prazo de entrega é adicional."}</li>
+              <li>{en ? "Confirm availability and the number of figurines with Eureka Studio 3D." : "Confirme com a Eureka Studio 3D a disponibilidade e a quantidade desejada."}</li>
+              <li>{en ? "Pay for the figurine by Pix or card and send your receipt privately." : "Pague apenas a miniatura por Pix ou cartão e envie o comprovante em mensagem privada."}</li>
+              <li>{en ? "Production takes 35 calendar days after payment. Shipping time is additional." : "A produção leva 35 dias corridos após o pagamento. O prazo de transporte é adicional."}</li>
             </ol>
-            <a className={styles.primary} href={studio}>{en ? "Ask Eureka about shipping" : "Consultar frete com a Eureka"}</a>
+            <a className={styles.primary} href={studio}>{en ? "Contact Eureka" : "Falar com a Eureka"}</a>
             <div className={styles.shopOffer}>
-              <h2>{en ? "After confirming shipping" : "Após confirmar o frete"}</h2>
+              <h2>{en ? "Pay for your Mini Lina" : "Pagamento da Mini Lina"}</h2>
               <h3>{en ? "Pay in full via Pix" : "À vista via Pix"}</h3>
               <p>{en ? "Mobile key" : "Chave celular"} <strong>(11) 97178-6801</strong></p>
               <p>Renan Moraes Siqueira · Eureka Studio 3D ({en ? "business account" : "conta jurídica"})</p>
               <h3>{en ? "Card installments with interest" : "Cartão parcelado com juros"}</h3>
-              <p>{en ? "The link covers one R$ 299 figurine. Arrange shipping separately with Eureka. Review interest and the total before paying." : "O link cobre uma miniatura de R$ 299. Combine o frete à parte com a Eureka. Confira os juros e o total antes de pagar."}</p>
+              <p>{en ? "The InfinitePay link has a fixed price of R$ 299 for one figurine, excluding shipping. Check the interest and total before paying." : "O link da InfinitePay tem valor fixo de R$ 299 para uma miniatura, sem frete. Confira os juros e o total antes de pagar."}</p>
               <a className={styles.button} href={payment} target="_blank" rel="noopener noreferrer">{en ? "Pay in installments via InfinitePay" : "Parcelar com a InfinitePay"}</a>
             </div>
             <div className={styles.shopOffer}>
