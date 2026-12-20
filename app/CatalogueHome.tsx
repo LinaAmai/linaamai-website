@@ -41,10 +41,10 @@ export default function CatalogueHome({ en = false }: { en?: boolean }) {
                 <p>{en ? "Official selection. The screening date and time will be announced." : "Seleção oficial. Dia e horário da exibição a anunciar."}</p>
               </article>
               <article>
-                <p className={styles.accent}>{en ? "Dec 18, 2026 to Jan 3, 2027 · Rio de Janeiro" : "18 dez 2026 a 3 jan 2027 · Rio de Janeiro"}</p>
+                <p className={styles.accent}>{en ? "Through Dec 30, 2026 · Rio de Janeiro" : "Até 30 dez 2026 · Rio de Janeiro"}</p>
                 <h3>333 · VIII Festival Formas Breves</h3>
-                <p><strong>{en ? "Petrobras Futuro exhibition" : "Mostra Petrobras Futuro"}</strong></p>
-                <p>{en ? "Festival cut screening, invited by Formas Breves." : "Exibição do corte de festival a convite da mostra Formas Breves."}</p>
+                <p><strong>{en ? "Gallery 3, Petrobras Futuros" : "Galeria 3, Petrobras Futuros"}</strong></p>
+                <p><a className={styles.textLink} href="https://www.petrobrasfuturos.com.br/programacao/festival-formas-breves/">{en ? "Official exhibition program" : "Programação oficial da mostra"}</a></p>
               </article>
             </div>
           </section>
