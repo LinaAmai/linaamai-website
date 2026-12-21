@@ -1,5 +1,6 @@
 "use client";
 
+import { workUrl } from "../data/archive";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -246,6 +247,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
                 <p className={styles.accent}>{t(work.label)}</p>
                 <h2>{work.title}</h2>
                 <p>{(selection && drafts[selection.id]?.[en ? "descriptionEn" : "description"]) || t(work.description)}</p>
+                {selection && selection.id !== "bonequinha" && <Link className={styles.textLink} href={workUrl(selection.id, en)}>{en ? "Full work details" : "Ficha completa da obra"} →</Link>}
               </div>
             </div>
             <div className={styles.detailBody}>

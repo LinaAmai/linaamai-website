@@ -1,3 +1,4 @@
+import { Directory, Seals } from "./Archive";
 import Image from "next/image";
 import Link from "next/link";
 import Catalogue from "./components/Catalogue";
@@ -15,6 +16,7 @@ export default function CatalogueHome({ en = false }: { en?: boolean }) {
         <nav aria-label={en ? "Main navigation" : "Navegação principal"}>
           <a href="#assistir">{en ? "Watch" : "Assistir"}</a>
           <a href="#ouvir">{en ? "Listen" : "Ouvir"}</a>
+          <Link href={en ? "/en/press" : "/imprensa"}>{en ? "Press" : "Imprensa"}</Link>
           <a href="#agenda">{en ? "Events" : "Agenda"}</a>
           <a href="#portfolio">{en ? "Portfolio" : "Portfólio"}</a>
           <InstallAppButton en={en} className={styles.installApp} />
@@ -31,6 +33,7 @@ export default function CatalogueHome({ en = false }: { en?: boolean }) {
       <main>
         <h1 className="sr-only">{en ? "Lina Amai — Brazilian AI idol and virtual singer" : "Lina Amai — AI idol brasileira e cantora virtual"}</h1>
         <Catalogue en={en} />
+        <Directory en={en} />
         <div className={styles.infoGrid}>
           <section id="agenda" className={styles.agenda}>
             <h2>{en ? "Events" : "Agenda"}</h2>
@@ -38,7 +41,7 @@ export default function CatalogueHome({ en = false }: { en?: boolean }) {
               <article>
                 <p className={styles.accent}>{en ? "Dec 7–10, 2026 · Pinheiro, Maranhão" : "7 a 10 dez 2026 · Pinheiro, Maranhão"}</p>
                 <h3>333 · 3º Baixada Festival de Cinema</h3>
-                <p>{en ? "Official selection. The screening date and time will be announced." : "Seleção oficial. Dia e horário da exibição a anunciar."}</p>
+                <p>{en ? "Official selection. " : "Seleção oficial. "}</p>
               </article>
               <article>
                 <p className={styles.accent}>{en ? "Through Dec 30, 2026 · Rio de Janeiro" : "Até 30 dez 2026 · Rio de Janeiro"}</p>
@@ -50,6 +53,8 @@ export default function CatalogueHome({ en = false }: { en?: boolean }) {
           </section>
           <section id="portfolio">
             <h2>{en ? "Portfolio" : "Portfólio"}</h2>
+            <Seals en={en} />
+            <Link className={styles.textLink} href={en ? "/en/portfolio" : "/portfolio"}>{en ? "Explore the archive" : "Ver registros e seleções"} →</Link>
             <article>
               <p className={styles.accent}>{en ? "Nov 26, 2026 · Online screening" : "26 de novembro de 2026 · Mostra online"}</p>
               <h3>333 · VIII Festival Formas Breves</h3>
@@ -67,7 +72,7 @@ export default function CatalogueHome({ en = false }: { en?: boolean }) {
           </section>
           <section>
             <h2>{en ? "Meet Lina Amai" : "Conheça Lina Amai"}</h2>
-            <p>{en ? "Lina Amai is a Brazilian AI idol and virtual singer. Explore her music videos, songs, performances and projects in art and artificial intelligence." : lina.description}</p>
+            <p>{en ? "Lina Amai is a Brazilian AI idol, virtual singer and living work of art exploring existence through music, cinema, technology and performance." : lina.description}</p>
             <svg width="0" height="0" className="absolute" aria-hidden="true">
               <defs>
                 <filter id="ai-brasil-remove-white" colorInterpolationFilters="sRGB">

@@ -499,8 +499,9 @@
   font-size: 1rem;
 }
 
-@media (max-width: 40rem) {
-  .hero { padding-top: 10rem; }
+@media (max-width: 75rem) {
+  .header { position: relative; padding-bottom: .75rem; }
+  .hero:not(.shopHero) { padding-top: 2rem; }
 }
 
 .mediaChoices {
