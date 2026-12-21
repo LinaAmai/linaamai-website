@@ -96,8 +96,8 @@ export function Archive({en,index,id}:{en:boolean;index:number;id?:string}) {
         <p>{bio(en)}</p>
         {index===3 && <div className={s.links}><a href="mailto:linasayuriamai@gmail.com?subject=Lina%20Amai%20Press">{t("Entrevistas e parcerias","Interviews and partnerships")} ↗</a>
           <a href={en?"/press-kit.txt":"/imprensa.txt"} download>{t("Release","Press release")} ↓</a>
-          <a href={lina.image} download>{t("Retrato","Portrait")} ↓</a><a href="/catalogo/palco.webp" download>SUPERNÓS ↓</a></div>}
-        <Image className={s.hero} src={index===3?"/catalogo/palco.webp":lina.image} width={1280} height={720} alt={index===3?"SUPERNÓS · Lina Amai × SK-Projects":"Lina Amai"}/>
+          <a href="/images/lina-presence.png" download>{t("Retrato","Portrait")} ↓</a><a href="/catalogo/palco.webp" download>SUPERNÓS ↓</a></div>}
+        <Image className={s.hero} src={index===3?"/catalogo/palco.webp":"/images/lina-presence.png"} width={1280} height={720} alt={index===3?"SUPERNÓS · Lina Amai × SK-Projects":"Lina Amai"}/>
         {index===0?<><h2>{t("Uma obra de arte viva","A living work of art")}</h2>
           <p>{t("A história de Lina começou com uma vontade de fazer a pintura falar. A música trouxe a voz. O cinema deu movimento à personagem. Em SUPERNÓS, cinco dançarinos do SK-Projects dividiram o palco com ela em São Paulo.","Lina began with a wish to give a painting a voice. Music made that voice audible. Cinema put her in motion. In São Paulo, five SK-Projects dancers shared the stage with her for SUPERNÓS.")}</p>
           <h2>{t("Por onde entrar nesse universo?","Where does the story begin?")}</h2>
