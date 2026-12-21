@@ -4,7 +4,7 @@ export const lina = {
   alternateName: "Lina Sayuri Amai",
 
   description:
-    "Lina Amai é uma AI idol brasileira e cantora virtual. Conheça seus videoclipes, músicas, performances e projetos de arte e inteligência artificial.",
+    "Lina Amai é uma AI Idol brasileira, cantora virtual e obra de arte viva que conecta música, cinema, tecnologia e performance para explorar o que significa existir.",
 
   officialWebsite: "https://linaamai.com",
 
