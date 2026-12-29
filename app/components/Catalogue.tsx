@@ -1,5 +1,6 @@
 "use client";
 
+import { Premiere, dateLabel, usePremiere } from "./Premiere";
 import { workUrl } from "../data/archive";
 import Image from "next/image";
 import Link from "next/link";
@@ -25,6 +26,7 @@ type Draft = { square?: string; description?: string; descriptionEn?: string };
 
 export default function Catalogue({ en = false }: { en?: boolean }) {
   const t = (text: string) => catalogueCopy(en, text);
+  const upcoming = usePremiere();
   const preview = process.env.NEXT_PUBLIC_CATALOGUE_PREVIEW === "1";
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const [draftMessage, setDraftMessage] = useState("");
@@ -49,7 +51,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
   const featured = works[highlight];
   const isShopHighlight = highlight === "bonequinha";
   const work = selection && works[selection.id];
-  const media = selection?.mode === "listen"
+  const media = selection?.mode === "listen" && selection.id !== "hello"
     ? [...(work?.audio ?? []), ...(work?.video ?? [])]
     : [...(work?.video ?? []), ...(work?.audio ?? [])];
   const mediaArtwork = work?.banner ?? work?.square ?? work?.poster;
@@ -100,7 +102,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
     trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setDraftMessage("");
     setSelection({ id, mode });
-    setMediaIndex(showPlayer || mode === "listen" ? 0 : undefined);
+    setMediaIndex(showPlayer || (mode === "listen" && id !== "hello") ? 0 : undefined);
   }
 
   function renderCards(keys: string[], mode: Mode) {
@@ -109,19 +111,20 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
       <div className={styles.cards}>
         {keys.map((key) => {
           const item = works[key];
-          const source = mode === "listen" ? item.square ?? item.poster : item.poster;
+          const framed = mode === "listen" && ["333","pdoom"].includes(key) && !drafts[key]?.square;
+          const source = framed ? item.poster : mode === "soon" && key === "hello" ? 8 : mode === "listen" ? item.square ?? item.poster : item.poster;
           const cover = (mode === "listen" ? drafts[key]?.square : undefined)
             ?? (source === undefined ? undefined : artwork(source));
           return (
             <button className={styles.card} key={key} onClick={() => openWork(key, mode)}>
-              <span className={mode === "listen" ? styles.square : mode === "extras" || mode === "soon" || item.portraitPoster || typeof item.poster === "number" ? styles.poster : styles.landscape}>
+              <span data-framed={framed || undefined} style={framed ? {backgroundImage: "url("+cover+")"} : undefined} className={mode === "listen" ? styles.square : mode === "extras" || mode === "soon" || item.portraitPoster || typeof item.poster === "number" ? styles.poster : styles.landscape}>
                 {cover
                   ? <Image src={cover} unoptimized={cover.startsWith("data:")} alt="" fill sizes="(max-width: 640px) 44vw, 240px" />
                   : <span className={styles.pendingArtwork} aria-hidden="true">{item.title}</span>}
               </span>
               <span className={styles.cardCopy}>
                 <strong>{item.title}</strong>
-                <span>{t(mode === "listen" && key === "hello" ? "Versão original de 2025" : item.label)}</span>
+                <span>{key === "hello" && upcoming ? dateLabel(en) : t(item.label)}</span>
               </span>
             </button>
           );
@@ -140,18 +143,18 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
           fill
           sizes="100vw"
           preload={highlight === highlights[0]}
-          className={styles.heroImage}
+          className={styles.heroImage} data-hello={highlight === "hello" || undefined}
         />}
         <div className={styles.heroCopy}>
-          <p className={styles.accent}>{isShopHighlight ? "Lina Amai × Eureka Studio 3D · " : ""}{t(featured.label)}</p>
+          <p className={styles.accent}>{isShopHighlight ? "Lina Amai × Eureka Studio 3D · " : ""}{highlight === "hello" && upcoming ? dateLabel(en) : t(featured.label)}</p>
           <h2>{isShopHighlight ? t("Sempre morei na sua tela. Agora posso morar no seu mundo?") : featured.title}</h2>
           <p>{drafts[highlight]?.[en ? "descriptionEn" : "description"] || t(featured.description)}</p>
           {isShopHighlight && <small>{en ? "Illustration • Figurine in production" : "Imagem ilustrativa • Peça em produção"}</small>}
           <div className={styles.actions}>
-            {featured.video && (
-              <button className={styles.primary} onClick={() => openWork(highlight, "watch", true)}>{t(highlight === "hello" ? "Ver teaser" : "Assistir")}</button>
+            {highlight === "hello" ? <Premiere en={en} className={styles.primary}/> : featured.video && (
+              <button className={styles.primary} onClick={() => openWork(highlight, "watch", true)}>{t("Assistir")}</button>
             )}
-            {featured.audio && (
+            {featured.audio && highlight !== "hello" && (
               <button className={styles.primary} onClick={() => openWork(highlight, "listen", true)}>{t("Ouvir")}</button>
             )}
             {isShopHighlight
@@ -170,7 +173,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
       {rows.map(({ mode, id, title }) => (
         <section className={styles.shelf} key={id} id={id}>
           <h2>{t(title)}</h2>
-          {renderCards(mode === "listen" ? shelves.listen.slice(0, 12) : shelves[mode], mode)}
+          {renderCards(mode === "listen" ? shelves.listen.slice(0, 13) : mode === "soon" && !upcoming ? shelves.soon.filter(k => k !== "hello") : shelves[mode], mode)}
           {mode === "watch" && (
             <details className={styles.browse}>
               <summary>{t("Explorar todos os vídeos")}</summary>
@@ -244,13 +247,14 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
               {work.banner !== undefined && <Image src={artwork(work.banner)} alt="" fill sizes="(max-width: 920px) 94vw, 900px" />}
               <button className={styles.close} onClick={() => dialog.current?.close()}>{t("Fechar")}</button>
               <div>
-                <p className={styles.accent}>{t(work.label)}</p>
+                <p className={styles.accent}>{selection?.id === "hello" && upcoming ? dateLabel(en) : t(work.label)}</p>
                 <h2>{work.title}</h2>
                 <p>{(selection && drafts[selection.id]?.[en ? "descriptionEn" : "description"]) || t(work.description)}</p>
                 {selection && selection.id !== "bonequinha" && <Link className={styles.textLink} href={workUrl(selection.id, en)}>{en ? "Full work details" : "Ficha completa da obra"} →</Link>}
               </div>
             </div>
             <div className={styles.detailBody}>
+              {selection?.id === "hello" && <Premiere en={en} className={styles.primary}/>}
               {work.notes && <p>{t(work.notes)}</p>}
               {groups.map((group) => (
                 <section key={group}>
