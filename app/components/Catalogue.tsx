@@ -4,7 +4,7 @@ import { Premiere, dateLabel, usePremiere } from "./Premiere";
 import { workUrl } from "../data/archive";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { acordeiCollection, highlights, shelves, watchCategories, works } from "../data/catalogue";
 import { catalogueCopy } from "./catalogue-copy";
 import styles from "../catalogue.module.css";
@@ -31,21 +31,41 @@ function artwork(source: string | number) {
 
 type Draft = { square?: string; description?: string; descriptionEn?: string };
 
+const draftKey = "lina-catalogue-drafts";
+const draftEvent = "lina-drafts-updated";
+
+function subscribeDrafts(update: () => void) {
+  window.addEventListener("storage", update);
+  window.addEventListener(draftEvent, update);
+  return () => {
+    window.removeEventListener("storage", update);
+    window.removeEventListener(draftEvent, update);
+  };
+}
+
+function readDrafts() {
+  try {
+    return localStorage.getItem(draftKey);
+  } catch {
+    return null;
+  }
+}
+
 export default function Catalogue({ en = false }: { en?: boolean }) {
   const t = (text: string) => catalogueCopy(en, text);
   const upcoming = usePremiere();
   const preview = process.env.NEXT_PUBLIC_CATALOGUE_PREVIEW === "1";
-  const [drafts, setDrafts] = useState<Record<string, Draft>>({});
+  const rawDrafts = useSyncExternalStore(subscribeDrafts, () => preview ? readDrafts() : null, () => null);
+  const drafts = useMemo<Record<string, Draft>>(() => {
+    try {
+      return rawDrafts ? JSON.parse(rawDrafts) ?? {} : {};
+    } catch {
+      return {};
+    }
+  }, [rawDrafts]);
   const [draftMessage, setDraftMessage] = useState("");
   const [photo, setPhoto] = useState<[string, string]>();
   const lightbox = useRef<HTMLDialogElement>(null);
-  const draftKey = "lina-catalogue-drafts";
-  useEffect(() => {
-    if (!preview) return;
-    try {
-      setDrafts(JSON.parse(localStorage.getItem(draftKey) ?? "{}"));
-    } catch {}
-  }, [preview]);
   const [highlight, setHighlight] = useState(highlights[0]);
   const reduced = useSyncExternalStore(subscribeMotion, () => window.matchMedia(motionQuery).matches, () => false);
   const [manualPause, setPaused] = useState<boolean>();
@@ -93,7 +113,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
       const current: Record<string, Draft> = JSON.parse(localStorage.getItem(draftKey) ?? "{}");
       const next = { ...current, [selection.id]: { ...current[selection.id], ...change } };
       localStorage.setItem(draftKey, JSON.stringify(next));
-      setDrafts(next);
+      window.dispatchEvent(new Event(draftEvent));
       setDraftMessage(en ? "Draft saved on this browser." : "Rascunho salvo neste navegador.");
     } catch {
       setDraftMessage(en ? "Storage is full. Try a smaller image." : "Armazenamento cheio. Tente uma imagem menor.");
