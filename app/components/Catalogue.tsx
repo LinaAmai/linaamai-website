@@ -49,6 +49,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
   const featured = works[highlight];
+  const heroArt: Record<string, string> = { hello: "hello-wide", "333": "333-wide", bonequinha: "mini-wide" };
 
   const work = selection && works[selection.id];
   const media = selection?.mode === "listen" && selection.id !== "hello"
@@ -138,7 +139,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
       <section className={styles.hero} aria-label={t("Destaques")}>
         {featured.banner !== undefined && <Image
           key={featured.banner}
-          src={artwork(highlight === "hello" ? "hello-wide" : featured.banner)}
+          src={artwork(heroArt[highlight] ?? featured.banner)}
           alt=""
           fill
           sizes="100vw"
