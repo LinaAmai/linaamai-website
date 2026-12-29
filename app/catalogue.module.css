@@ -683,3 +683,21 @@
  .hero .actions {margin-top:.85rem;gap:.4rem}
  .hero .actions>* {padding-inline:.63rem;font-size:.9rem}
 }
+
+.rotation {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  max-width: 100%;
+}
+.rotation .highlights {min-width: 0}
+.toggle {
+  flex: 0 0 44px;
+  height: 44px;
+  border: 1px solid #755765;
+  border-radius: .45rem;
+  background: #241922;
+  color: inherit;
+  cursor: pointer;
+}
+.toggle:hover {border-color: var(--accent)}
