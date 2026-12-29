@@ -1,3 +1,4 @@
+import { WorkMedia, Gallery } from "./components/WorkMedia";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -14,6 +15,7 @@ const bio = (en:boolean) => en ? "Lina Amai is a Brazilian AI idol, virtual sing
 
 export function Directory({en}:{en:boolean}) {
   return <nav className={s.nav} aria-label={en?"Explore":"Explorar"}>
+    <Link href={en?"/en":"/"}>⌂ {en?"Home":"Início"}</Link>
     {sections.map(([pt,eng,label,name])=><Link key={pt} href={en?eng:pt}>{en?name:label} ↗</Link>)}
   </nav>;
 }
@@ -61,10 +63,22 @@ export function Archive({en,index,id}:{en:boolean;index:number;id?:string}) {
     name:title,url:lina.officialWebsite+current(en),description:meta(en,index,id).description,
     image:id?lina.officialWebsite+cover(id):lina.image,
     ...(w?{creator:{"@id":artist},associatedMedia:media.map(m=>({"@type":"MediaObject",name:m.title,url:"https://youtu.be/"+m.id}))}:index===0?{mainEntity:{"@id":artist}}:{about:{"@id":artist}})};
-  const cards = (keys:string[]) => <div className={s.grid}>{keys.map(key=><Link key={key} href={url(key)} prefetch={false}>
-    <Image src={cover(key)} width={520} height={293} alt=""/>{works[key].title} · {catalogueCopy(en,works[key].label)}</Link>)}</div>;
+  const cards = (keys:string[]) => <div className={s.grid}>{keys.map(key=>{
+    const item = works[key];
+    const poster = item.poster ?? item.square;
+    return <Link key={key} href={url(key)} prefetch={false}>
+      <Image src={poster===undefined?cover(key):"/catalogo/"+poster+".webp"} width={360} height={540} alt=""/>
+      <strong>{item.title}</strong><span>{catalogueCopy(en,item.label)}</span>
+    </Link>;
+  })}</div>;
+  const synopses:Record<string,string> = {
+    hello:t("Uma palavra pisca na tela de um computador esquecido. Do outro lado da cidade, Lina abre os olhos numa estação. Entre a chuva e o aceno de uma menina, ela descobre o que significa ser vista. É quando os telões começam a apagar.","A single word flashes on a forgotten computer. Across town, Lina opens her eyes in a train station. In the rain, a little girl waves, and Lina discovers what it means to be seen. Then the screens begin to go dark."),
+    pdoom:t("P(DOOM) dá um número ao medo de que a inteligência artificial leve a humanidade à extinção. Nas versões em português e inglês, Lina faz a pergunta do outro lado da tela. Quando você olha para mim, que futuro imagina?","P(DOOM) puts a number on the fear that artificial intelligence could bring about human extinction. In Portuguese and English, Lina asks from the other side of the screen. When you look at me, what future do you see?"),
+    phope:t("Depois de P(DOOM), Lina inverte a pergunta. Se podemos estimar a chance de tudo dar errado, que escolhas aumentam a probabilidade de um futuro juntos?","After P(DOOM), Lina turns the question around. If we can estimate the odds of disaster, which choices improve our chances of a future together?"),
+    supernos:t("No Distrito Anhembi, em São Paulo, Lina canta no telão. Cinco dançarinos do SK-Projects levam seus movimentos ao palco. Por uma música, os dois lados da tela dividem a mesma coreografia.","At Distrito Anhembi in São Paulo, Lina sings on the big screen. Five SK-Projects dancers bring her movements to the stage. For one song, both sides of the screen share a choreography."),
+  };
   const related = id && acordeiCollection.includes(id)?acordeiCollection:
-    id && ["pdoom","phope"].includes(id)?["pdoom","phope"]:
+    id && ["hello","333","pdoom","phope"].includes(id)?["hello","pdoom","phope","333"]:
     id?.startsWith("supernos")?["supernos","supernosEstudio"]:["aMensageira","hello","333"];
   return <main className={s.page} lang={en?"en":"pt-BR"}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/>
@@ -74,16 +88,16 @@ export function Archive({en,index,id}:{en:boolean;index:number;id?:string}) {
         <Link href={current(!en)} hrefLang={en?"pt-BR":"en"}>{en?"Português":"English"}</Link></div>
       <h1>{title}</h1>
       {w && id ? <>
-        <small>{[catalogueCopy(en,w.label),w.year,acordeiCollection.includes(id)?"Acordei de Mim":null].filter(Boolean).join(" · ")}</small>
-        <p>{catalogueCopy(en,w.description)}</p>
-        {media.length?<iframe title={title} src={"https://www.youtube-nocookie.com/embed/"+media[0].id} allowFullScreen loading="lazy"/>:<Image className={s.hero} src={cover(id)} width={1280} height={720} alt={title}/>}
-        <div className={s.links}>{media.map(m=><a key={m.id} href={"https://youtu.be/"+m.id}>{catalogueCopy(en,m.title)} ↗</a>)}</div>
+        <small>{[catalogueCopy(en,w.label),id==="hello"?null:w.year,acordeiCollection.includes(id)?"Acordei de Mim":null].filter(Boolean).join(" · ")}</small>
+        <h2 className={s.synopsis}>{t("Sinopse","Synopsis")}</h2>
+        <p>{synopses[id] ?? catalogueCopy(en,w.description)}</p>
+        {media.length?<WorkMedia media={media} en={en} hello={id==="hello"}/>:<Image className={s.hero} src={cover(id)} width={1280} height={720} alt={title}/>}
         {w.platforms?.length?<><h2>{t("Ouvir","Listen")}</h2><div className={s.links}>{w.platforms.map(p=><a key={p.url+p.name} href={p.url}>{catalogueCopy(en,p.name)}</a>)}</div></>:null}
         {w.credits && <p>{catalogueCopy(en,w.credits)}</p>}
         {w.notes && <p>{catalogueCopy(en,w.notes)}</p>}
         {id==="333" && <><Seals en={en}/><a href={festival}>333 · Formas Breves ↗</a></>}
         {["333","supernos"].includes(id)&&<p><Link href={en?"/en/portfolio":"/portfolio"}>{t("Registros e eventos","Screenings and events")} →</Link></p>}
-        {w.gallery?.map(([key,alt])=><Image key={key} className={s.hero} src={"/catalogo/"+key+".webp"} width={1280} height={720} alt={catalogueCopy(en,alt)}/>)}
+        {!!w.gallery?.length && <Gallery photos={w.gallery} en={en}/>}
         <h2>{acordeiCollection.includes(id)?"Acordei de Mim":t("Continue explorando","Explore more")}</h2>
         {cards(related.filter(k=>k!==id))}
       </>:index===1?cards(ids):index===2?<>

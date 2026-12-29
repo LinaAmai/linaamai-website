@@ -7,7 +7,7 @@ export const sections = [
   ["/imprensa", "/en/press", "Imprensa", "Press kit"],
 ] as const;
 
-export const ids = Object.keys(works).filter(id => id !== "bonequinha");
+export const ids = Object.keys(works).filter(id => id !== "bonequinha" && id !== "hello2025");
 export function slug(id: string) {
   if (id === "supernosEstudio") return "supernos-estudio";
   if (id === "pdoom" || id === "phope") return id;
@@ -15,7 +15,7 @@ export function slug(id: string) {
     .toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 }
 export function workUrl(id: string, en: boolean) {
-  return (en ? "/en/works/" : "/obras/") + slug(id);
+  return (en ? "/en/works/" : "/obras/") + slug(id === "hello2025" ? "hello" : id);
 }
 export function cover(id: string) {
   const w = works[id];

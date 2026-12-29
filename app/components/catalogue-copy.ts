@@ -1,4 +1,7 @@
 const english: Record<string, string> = {
+  "Videoclipe · 2026": "Music video · 2026",
+  "A primeira versão de HELLO, disponível no YouTube.": "The original HELLO, available on YouTube.",
+  "Em 2025, eu disse olá ao mundo. Em 2026, o mundo começou a responder.": "In 2025, I said hello to the world. In 2026, the world began to answer.",
   "Relançamento": "Re-release",
   "Diante de um mundo que se apaga, uma pequena cápsula carrega o último sinal.": "As a world fades away, a small capsule carries its final signal.",
   "Pré-venda": "Pre-order", "Bonequinha": "Figurine",

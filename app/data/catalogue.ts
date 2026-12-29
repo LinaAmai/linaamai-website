@@ -156,13 +156,15 @@ const featuredWorks: Record<string, Work> = {
     "square": "9sq"
   },
   "hello": {
-    year: 2025,
+    year: 2026,
+    portraitPoster: true,
     "title": "HELLO",
-    "banner": 7,
-    "poster": 8,
-    "label": "Relançamento e clipe em breve",
-    "description": "Ouça a versão original de HELLO, lançada em 2025. A música será relançada em breve junto com o novo videoclipe.",
+    "banner": "hello-hero",
+    "poster": "hello-poster",
+    "label": "Videoclipe · 2026",
+    "description": "Em 2025, eu disse olá ao mundo. Em 2026, o mundo começou a responder.",
     video: [
+      video("dJ-K7Fc46cQ", "Videoclipe · 2026", "Assistir"),
       { id: "DHjSv0jgCrg", title: "Teaser • Episódio 1", group: "Extras", vertical: true },
       { id: "4nXTeoVPmrw", title: "Teaser • Episódio 2", group: "Extras", vertical: true },
     ],
@@ -180,7 +182,7 @@ const featuredWorks: Record<string, Work> = {
         "Terminal CRT de HELLO"
       ]
     ],
-    "square": "7sq"
+    "square": "hello-square"
   },
   "phope": {
     "title": "P(HOPE)",
@@ -287,6 +289,11 @@ const tracks: Track[] = [
 
 export const works: Record<string, Work> = {
   ...featuredWorks,
+  hello2025: {
+    title: "HELLO", year: 2025, banner: 7, poster: 8, square: "7sq",
+    label: "Versão original de 2025", description: "A primeira versão de HELLO, disponível no YouTube.",
+    audio: featuredWorks.hello.audio,
+  },
   ...Object.fromEntries(tracks.map(([key, title, id, extra]) => [
     key,
     {
@@ -367,11 +374,11 @@ for (const [key, slugs] of Object.entries(releases)) {
   });
 }
 
-export const highlights = ["aMensageira", "bonequinha", "333", "pdoom", "supernos", "vicio", "organism", "hello"];
+export const highlights = ["hello", "aMensageira", "bonequinha", "333", "pdoom", "supernos", "vicio", "organism"];
 
 export const shelves = {
-  watch: ["333", "pdoom", "supernos", "vicio", "farmarAura", "punctum", "luzNoCodigo", "organism"],
-  listen: ["hello", "vicio", "pdoom", "supernosEstudio", "supernos", "333", "farmarAura", "punctum", "luzNoCodigo", "organism", ...tracks.map(([key]) => key)],
+  watch: ["hello", "333", "pdoom", "supernos", "vicio", "farmarAura", "punctum", "luzNoCodigo", "organism"],
+  listen: ["hello", "hello2025", "vicio", "pdoom", "supernosEstudio", "supernos", "333", "farmarAura", "punctum", "luzNoCodigo", "organism", ...tracks.map(([key]) => key)],
   soon: ["hello", "phope", "infinityPulse", "retrospectiva2026"],
   extras: ["retrospectiva"],
 };
@@ -384,6 +391,7 @@ export const acordeiCollection = [
 for (const key of acordeiCollection) works[key].year ??= 2026;
 
 export const watchCategories: Record<string, string[]> = {
+  hello: ["Videoclipe"],
   "333": ["Horror analógico", "Videoclipe"],
   pdoom: ["Videoclipe"],
   supernos: ["Ao vivo"],
