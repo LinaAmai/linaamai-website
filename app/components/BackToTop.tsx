@@ -1,18 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
+
+function subscribeScroll(update: () => void) {
+  window.addEventListener("scroll", update, { passive: true });
+  return () => window.removeEventListener("scroll", update);
+}
 
 export default function BackToTop() {
-  const [visible, setVisible] = useState(false);
-  const [isEnglish, setIsEnglish] = useState(false);
-
-  useEffect(() => {
-    setIsEnglish(document.documentElement.lang.startsWith("en"));
-    const updateVisibility = () => setVisible(window.scrollY > 520);
-    updateVisibility();
-    window.addEventListener("scroll", updateVisibility, { passive: true });
-    return () => window.removeEventListener("scroll", updateVisibility);
-  }, []);
+  const visible = useSyncExternalStore(subscribeScroll, () => window.scrollY > 520, () => false);
+  const isEnglish = usePathname().split("/")[1] === "en";
 
   if (!visible) return null;
 
@@ -20,7 +18,7 @@ export default function BackToTop() {
     <button
       type="button"
       aria-label={isEnglish ? "Back to top" : "Voltar ao topo"}
-      title={document.documentElement.lang.startsWith("en") ? "Back to top" : "Voltar ao topo"}
+      title={isEnglish ? "Back to top" : "Voltar ao topo"}
       onClick={() => {
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (reduceMotion) window.scrollTo(0, 0);
