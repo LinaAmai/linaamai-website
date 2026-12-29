@@ -4,10 +4,17 @@ import { Premiere, dateLabel, usePremiere } from "./Premiere";
 import { workUrl } from "../data/archive";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { acordeiCollection, highlights, shelves, watchCategories, works } from "../data/catalogue";
 import { catalogueCopy } from "./catalogue-copy";
 import styles from "../catalogue.module.css";
+
+const motionQuery = "(prefers-reduced-motion: reduce)";
+function subscribeMotion(onChange: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
 
 type Mode = keyof typeof shelves;
 
@@ -24,23 +31,56 @@ function artwork(source: string | number) {
 
 type Draft = { square?: string; description?: string; descriptionEn?: string };
 
+const draftKey = "lina-catalogue-drafts";
+const draftEvent = "lina-drafts-updated";
+
+function subscribeDrafts(update: () => void) {
+  window.addEventListener("storage", update);
+  window.addEventListener(draftEvent, update);
+  return () => {
+    window.removeEventListener("storage", update);
+    window.removeEventListener(draftEvent, update);
+  };
+}
+
+function readDrafts() {
+  try {
+    return localStorage.getItem(draftKey);
+  } catch {
+    return null;
+  }
+}
+
 export default function Catalogue({ en = false }: { en?: boolean }) {
   const t = (text: string) => catalogueCopy(en, text);
   const upcoming = usePremiere();
   const preview = process.env.NEXT_PUBLIC_CATALOGUE_PREVIEW === "1";
-  const [drafts, setDrafts] = useState<Record<string, Draft>>({});
+  const rawDrafts = useSyncExternalStore(subscribeDrafts, () => preview ? readDrafts() : null, () => null);
+  const drafts = useMemo<Record<string, Draft>>(() => {
+    try {
+      return rawDrafts ? JSON.parse(rawDrafts) ?? {} : {};
+    } catch {
+      return {};
+    }
+  }, [rawDrafts]);
   const [draftMessage, setDraftMessage] = useState("");
   const [photo, setPhoto] = useState<[string, string]>();
   const lightbox = useRef<HTMLDialogElement>(null);
-  const draftKey = "lina-catalogue-drafts";
-  useEffect(() => {
-    if (!preview) return;
-    try {
-      setDrafts(JSON.parse(localStorage.getItem(draftKey) ?? "{}"));
-    } catch {}
-  }, [preview]);
   const [highlight, setHighlight] = useState(highlights[0]);
-  const [paused, setPaused] = useState(false);
+  const reduced = useSyncExternalStore(subscribeMotion, () => window.matchMedia(motionQuery).matches, () => false);
+  const [manualPause, setPaused] = useState<boolean>();
+  const paused = manualPause ?? reduced;
+  const strip = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = strip.current;
+    const active = row?.querySelector('[aria-pressed="true"]');
+    if (!row || !active) return;
+    const bounds = row.getBoundingClientRect();
+    const item = active.getBoundingClientRect();
+    if (item.left < bounds.left || item.right > bounds.right) {
+      row.scrollLeft += item.left - bounds.left - (bounds.width - item.width) / 2;
+    }
+  }, [highlight]);
   const [watchCategory, setWatchCategory] = useState("");
   const [watchYear, setWatchYear] = useState("");
   const [listenCategory, setListenCategory] = useState("");
@@ -49,7 +89,8 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
   const featured = works[highlight];
-  const isShopHighlight = highlight === "bonequinha";
+  const heroArt: Record<string, string> = { hello: "hello-wide", "333": "333-wide", bonequinha: "mini-wide" };
+
   const work = selection && works[selection.id];
   const media = selection?.mode === "listen" && selection.id !== "hello"
     ? [...(work?.audio ?? []), ...(work?.video ?? [])]
@@ -60,9 +101,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
 
   useEffect(() => {
     if (paused || selection) return;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const timer = window.setTimeout(() => {
-      if (reducedMotion.matches) return;
       setHighlight(highlights[(highlights.indexOf(highlight) + 1) % highlights.length]);
     }, 7000);
     return () => window.clearTimeout(timer);
@@ -74,7 +113,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
       const current: Record<string, Draft> = JSON.parse(localStorage.getItem(draftKey) ?? "{}");
       const next = { ...current, [selection.id]: { ...current[selection.id], ...change } };
       localStorage.setItem(draftKey, JSON.stringify(next));
-      setDrafts(next);
+      window.dispatchEvent(new Event(draftEvent));
       setDraftMessage(en ? "Draft saved on this browser." : "Rascunho salvo neste navegador.");
     } catch {
       setDraftMessage(en ? "Storage is full. Try a smaller image." : "Armazenamento cheio. Tente uma imagem menor.");
@@ -135,38 +174,51 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
 
   return (
     <>
-      <section className={`${styles.hero} ${isShopHighlight ? styles.shopHero : ""}`} aria-label={t("Destaques")}>
+      <section className={styles.hero} aria-label={t("Destaques")}>
         {featured.banner !== undefined && <Image
           key={featured.banner}
-          src={artwork(featured.banner)}
+          src={artwork(heroArt[highlight] ?? featured.banner)}
           alt=""
           fill
           sizes="100vw"
           preload={highlight === highlights[0]}
-          className={styles.heroImage} data-hello={highlight === "hello" || undefined}
+          className={styles.heroImage}
         />}
-        <div className={styles.heroCopy}>
-          <p className={styles.accent}>{isShopHighlight ? "Lina Amai × Eureka Studio 3D · " : ""}{highlight === "hello" && upcoming ? dateLabel(en) : t(featured.label)}</p>
-          <h2>{isShopHighlight ? t("Sempre morei na sua tela. Agora posso morar no seu mundo?") : featured.title}</h2>
-          <p>{drafts[highlight]?.[en ? "descriptionEn" : "description"] || t(featured.description)}</p>
-          {isShopHighlight && <small>{en ? "Illustration • Figurine in production" : "Imagem ilustrativa • Peça em produção"}</small>}
-          <div className={styles.actions}>
-            {highlight === "hello" ? <Premiere en={en} className={styles.primary}/> : featured.video && (
-              <button className={styles.primary} onClick={() => openWork(highlight, "watch", true)}>{t("Assistir")}</button>
-            )}
-            {featured.audio && highlight !== "hello" && (
-              <button className={styles.primary} onClick={() => openWork(highlight, "listen", true)}>{t("Ouvir")}</button>
-            )}
-            {isShopHighlight
-              ? <Link className={styles.primary} href={en ? "/en/shop" : "/loja"}>{t("Conhecer a bonequinha")}</Link>
-              : <button className={styles.button} onClick={() => openWork(highlight, "watch")}>{t("Ver ficha")}</button>}
-          </div>
+        <div className={styles.slideStack}>
+          {highlights.map(id => {
+            const slide = works[id];
+            const isShopHighlight = id === "bonequinha";
+            return (
+              <div key={id} className={styles.heroCopy} aria-hidden={id !== highlight} inert={id !== highlight}>
+                <p className={styles.accent}>{isShopHighlight ? "Eureka Studio 3D · " : ""}{id === "hello" && upcoming ? dateLabel(en) : t(slide.label)}</p>
+                <h2>{isShopHighlight ? "Mini Lina" : slide.title}</h2>
+                <p>{isShopHighlight ? t("Sempre morei na sua tela. Agora posso morar no seu mundo?") : drafts[id]?.[en ? "descriptionEn" : "description"] || t(slide.description)}
+                {isShopHighlight && <small>{en ? "Illustration • Figurine in production" : "Imagem ilustrativa • Peça em produção"}</small>}</p>
+                <div className={styles.actions}>
+                  {id === "hello" ? <Premiere en={en} className={styles.primary}/> : slide.video && (
+                    <button className={styles.primary} onClick={() => openWork(id, "watch", true)}>{t("Assistir")}</button>
+                  )}
+                  {slide.audio && id !== "hello" && (
+                    <button className={styles.primary} onClick={() => openWork(id, "listen", true)}>{t("Ouvir")}</button>
+                  )}
+                  {isShopHighlight
+                    ? <Link className={styles.primary} href={en ? "/en/shop" : "/loja"}>{t("Conhecer a bonequinha")}</Link>
+                    : <button className={styles.button} onClick={() => openWork(id, "watch")}>{t("Ver ficha")}</button>}
+                </div>
+              </div>
+            );
+          })}
         </div>
-        <div className={styles.highlights} aria-label={t("Escolher destaque")}>
-          {highlights.map((id) => (
-            <button key={id} aria-pressed={highlight === id} onClick={() => setHighlight(id)}>{t(works[id].title)}</button>
-          ))}
-          <button aria-pressed={paused} onClick={() => setPaused(!paused)}>{t("Pausar rotação")}</button>
+        <div className={styles.rotation}>
+          <button className={styles.toggle} onClick={() => setPaused(!paused)}
+            aria-label={paused ? (en ? "Resume rotation" : "Retomar rotação") : t("Pausar rotação")}>
+            <span aria-hidden="true">{paused ? "▶︎" : "Ⅱ"}</span>
+          </button>
+          <div ref={strip} className={styles.highlights} aria-label={t("Escolher destaque")}>
+            {highlights.map((id) => (
+              <button key={id} aria-pressed={highlight === id} onClick={() => setHighlight(id)}>{t(works[id].title)}</button>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -355,3 +407,4 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
     </>
   );
 }
+
