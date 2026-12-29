@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 type Platform = {
@@ -167,7 +168,7 @@ export default function PlatformDock({ en = false }: { en?: boolean }) {
                     onTouchStart={() => setHoveredIndex(index)}
                     className="group relative flex h-9 w-9 items-center justify-center drop-shadow-[0_2px_7px_rgba(0,0,0,0.9)]"
                   >
-                    <img
+                    <Image width={28} height={28}
                       src={platform.icon}
                       alt=""
                       aria-hidden="true"
