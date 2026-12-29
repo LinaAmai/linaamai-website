@@ -4,10 +4,17 @@ import { Premiere, dateLabel, usePremiere } from "./Premiere";
 import { workUrl } from "../data/archive";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { acordeiCollection, highlights, shelves, watchCategories, works } from "../data/catalogue";
 import { catalogueCopy } from "./catalogue-copy";
 import styles from "../catalogue.module.css";
+
+const motionQuery = "(prefers-reduced-motion: reduce)";
+function subscribeMotion(onChange: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
 
 type Mode = keyof typeof shelves;
 
@@ -40,7 +47,20 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
     } catch {}
   }, [preview]);
   const [highlight, setHighlight] = useState(highlights[0]);
-  const [paused, setPaused] = useState(false);
+  const reduced = useSyncExternalStore(subscribeMotion, () => window.matchMedia(motionQuery).matches, () => false);
+  const [manualPause, setPaused] = useState<boolean>();
+  const paused = manualPause ?? reduced;
+  const strip = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = strip.current;
+    const active = row?.querySelector('[aria-pressed="true"]');
+    if (!row || !active) return;
+    const bounds = row.getBoundingClientRect();
+    const item = active.getBoundingClientRect();
+    if (item.left < bounds.left || item.right > bounds.right) {
+      row.scrollLeft += item.left - bounds.left - (bounds.width - item.width) / 2;
+    }
+  }, [highlight]);
   const [watchCategory, setWatchCategory] = useState("");
   const [watchYear, setWatchYear] = useState("");
   const [listenCategory, setListenCategory] = useState("");
@@ -61,9 +81,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
 
   useEffect(() => {
     if (paused || selection) return;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const timer = window.setTimeout(() => {
-      if (reducedMotion.matches) return;
       setHighlight(highlights[(highlights.indexOf(highlight) + 1) % highlights.length]);
     }, 7000);
     return () => window.clearTimeout(timer);
@@ -171,11 +189,16 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
             );
           })}
         </div>
-        <div className={styles.highlights} aria-label={t("Escolher destaque")}>
-          {highlights.map((id) => (
-            <button key={id} aria-pressed={highlight === id} onClick={() => setHighlight(id)}>{t(works[id].title)}</button>
-          ))}
-          <button aria-pressed={paused} onClick={() => setPaused(!paused)}>{t("Pausar rotação")}</button>
+        <div className={styles.rotation}>
+          <button className={styles.toggle} onClick={() => setPaused(!paused)}
+            aria-label={paused ? (en ? "Resume rotation" : "Retomar rotação") : t("Pausar rotação")}>
+            <span aria-hidden="true">{paused ? "▶︎" : "Ⅱ"}</span>
+          </button>
+          <div ref={strip} className={styles.highlights} aria-label={t("Escolher destaque")}>
+            {highlights.map((id) => (
+              <button key={id} aria-pressed={highlight === id} onClick={() => setHighlight(id)}>{t(works[id].title)}</button>
+            ))}
+          </div>
         </div>
       </section>
 
