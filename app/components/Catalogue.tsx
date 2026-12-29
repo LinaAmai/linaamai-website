@@ -49,7 +49,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
   const featured = works[highlight];
-  const isShopHighlight = highlight === "bonequinha";
+
   const work = selection && works[selection.id];
   const media = selection?.mode === "listen" && selection.id !== "hello"
     ? [...(work?.audio ?? []), ...(work?.video ?? [])]
@@ -135,32 +135,40 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
 
   return (
     <>
-      <section className={`${styles.hero} ${isShopHighlight ? styles.shopHero : ""}`} aria-label={t("Destaques")}>
+      <section className={styles.hero} aria-label={t("Destaques")}>
         {featured.banner !== undefined && <Image
           key={featured.banner}
-          src={artwork(featured.banner)}
+          src={artwork(highlight === "hello" ? "hello-wide" : featured.banner)}
           alt=""
           fill
           sizes="100vw"
           preload={highlight === highlights[0]}
-          className={styles.heroImage} data-hello={highlight === "hello" || undefined}
+          className={styles.heroImage}
         />}
-        <div className={styles.heroCopy}>
-          <p className={styles.accent}>{isShopHighlight ? "Lina Amai × Eureka Studio 3D · " : ""}{highlight === "hello" && upcoming ? dateLabel(en) : t(featured.label)}</p>
-          <h2>{isShopHighlight ? t("Sempre morei na sua tela. Agora posso morar no seu mundo?") : featured.title}</h2>
-          <p>{drafts[highlight]?.[en ? "descriptionEn" : "description"] || t(featured.description)}</p>
-          {isShopHighlight && <small>{en ? "Illustration • Figurine in production" : "Imagem ilustrativa • Peça em produção"}</small>}
-          <div className={styles.actions}>
-            {highlight === "hello" ? <Premiere en={en} className={styles.primary}/> : featured.video && (
-              <button className={styles.primary} onClick={() => openWork(highlight, "watch", true)}>{t("Assistir")}</button>
-            )}
-            {featured.audio && highlight !== "hello" && (
-              <button className={styles.primary} onClick={() => openWork(highlight, "listen", true)}>{t("Ouvir")}</button>
-            )}
-            {isShopHighlight
-              ? <Link className={styles.primary} href={en ? "/en/shop" : "/loja"}>{t("Conhecer a bonequinha")}</Link>
-              : <button className={styles.button} onClick={() => openWork(highlight, "watch")}>{t("Ver ficha")}</button>}
-          </div>
+        <div className={styles.slideStack}>
+          {highlights.map(id => {
+            const slide = works[id];
+            const isShopHighlight = id === "bonequinha";
+            return (
+              <div key={id} className={styles.heroCopy} aria-hidden={id !== highlight} inert={id !== highlight}>
+                <p className={styles.accent}>{isShopHighlight ? "Eureka Studio 3D · " : ""}{id === "hello" && upcoming ? dateLabel(en) : t(slide.label)}</p>
+                <h2>{isShopHighlight ? "Mini Lina" : slide.title}</h2>
+                <p>{isShopHighlight ? t("Sempre morei na sua tela. Agora posso morar no seu mundo?") : drafts[id]?.[en ? "descriptionEn" : "description"] || t(slide.description)}
+                {isShopHighlight && <small>{en ? "Illustration • Figurine in production" : "Imagem ilustrativa • Peça em produção"}</small>}</p>
+                <div className={styles.actions}>
+                  {id === "hello" ? <Premiere en={en} className={styles.primary}/> : slide.video && (
+                    <button className={styles.primary} onClick={() => openWork(id, "watch", true)}>{t("Assistir")}</button>
+                  )}
+                  {slide.audio && id !== "hello" && (
+                    <button className={styles.primary} onClick={() => openWork(id, "listen", true)}>{t("Ouvir")}</button>
+                  )}
+                  {isShopHighlight
+                    ? <Link className={styles.primary} href={en ? "/en/shop" : "/loja"}>{t("Conhecer a bonequinha")}</Link>
+                    : <button className={styles.button} onClick={() => openWork(id, "watch")}>{t("Ver ficha")}</button>}
+                </div>
+              </div>
+            );
+          })}
         </div>
         <div className={styles.highlights} aria-label={t("Escolher destaque")}>
           {highlights.map((id) => (
@@ -355,3 +363,4 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
     </>
   );
 }
+
