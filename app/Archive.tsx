@@ -6,6 +6,8 @@ import { lina } from "./data/lina";
 import { sections, ids, cover, workUrl } from "./data/archive";
 import { works, acordeiCollection } from "./data/catalogue";
 import { catalogueCopy } from "./components/catalogue-copy";
+import { InternationalFestivalRecords, Seals, WorkFestivalHighlights } from "./components/FestivalAchievements";
+export { Seals } from "./components/FestivalAchievements";
 import s from "./archive.module.css";
 
 const festival = "https://escoladeartes.celsolisboa.edu.br/oitavaedicaoformasbreves";
@@ -18,13 +20,6 @@ export function Directory({en}:{en:boolean}) {
     <Link href={en?"/en":"/"}>⌂ {en?"Home":"Início"}</Link>
     {sections.map(([pt,eng,label,name])=><Link key={pt} href={en?eng:pt}>{en?name:label} ↗</Link>)}
   </nav>;
-}
-
-export function Seals({en}:{en:boolean}) {
-  return <div className={s.seals}>
-    {[["ai","AI Film Awards Brasil"],["baixada","Baixada Festival"],["formas-breves","8ª Formas Breves"]].map(([key,name])=><Image key={key} src={"/selos/"+key+".webp"} width={240} height={160}
-      alt={(en?"Official selection":"Seleção oficial")+" · "+name+" 2026"}/>)}
-  </div>;
 }
 
 function events(en:boolean) {
@@ -97,17 +92,18 @@ export function Archive({en,index,id}:{en:boolean;index:number;id?:string}) {
         {w.platforms?.length?<><h2>{t("Ouvir","Listen")}</h2><div className={s.links}>{w.platforms.map(p=><a key={p.url+p.name} href={p.url}>{catalogueCopy(en,p.name)}</a>)}</div></>:null}
         {w.credits && <p>{catalogueCopy(en,w.credits)}</p>}
         {w.notes && <p>{catalogueCopy(en,w.notes)}</p>}
-        {id==="333" && <><Seals en={en}/><a href={festival}>333 · Formas Breves ↗</a></>}
-        {["333","supernos"].includes(id)&&<p><Link href={en?"/en/portfolio":"/portfolio"}>{t("Registros e eventos","Screenings and events")} →</Link></p>}
+        <WorkFestivalHighlights en={en} id={id}/>
+        {["333","supernos","hello","vicio"].includes(id)&&<p><Link href={en?"/en/portfolio":"/portfolio"}>{t("Registros e eventos","Screenings and events")} →</Link></p>}
         {!!w.gallery?.length && <Gallery photos={w.gallery} en={en}/>}
         <h2>{acordeiCollection.includes(id)?"Acordei de Mim":t("Continue explorando","Explore more")}</h2>
         {cards(related.filter(k=>k!==id))}
       </>:index===1?cards(ids):index===2?<>
         <Seals en={en}/>
+        <InternationalFestivalRecords en={en}/>
         {events(en).map(([date,event,info,href,text],i)=><article key={date}><small>{date}</small>
           <h2><Link href={url(i===4?"supernos":"333")}>{event}</Link></h2><p>{info}</p><a href={href}>{text} ↗</a></article>)}
         <Image className={s.hero} src="/catalogo/palco.webp" width={1280} height={720} alt="SUPERNÓS · SK-Projects · Distrito Anhembi" />
-        {cards(["333","supernos"])}
+        {cards(["333","hello","vicio","supernos"])}
       </>:<>
         <p>{bio(en)}</p>
         {index===3 && <div className={s.links}><a href="mailto:linasayuriamai@gmail.com?subject=Lina%20Amai%20Press">{t("Entrevistas e parcerias","Interviews and partnerships")} ↗</a>

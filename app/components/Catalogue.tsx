@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { acordeiCollection, highlights, shelves, watchCategories, works } from "../data/catalogue";
 import { catalogueCopy } from "./catalogue-copy";
+import { WorkFestivalHighlights } from "./FestivalAchievements";
 import styles from "../catalogue.module.css";
 
 const motionQuery = "(prefers-reduced-motion: reduce)";
@@ -318,6 +319,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
             <div className={styles.detailBody}>
               {selection?.id === "hello" && <Premiere en={en} className={styles.primary}/>}
               {work.notes && <p>{t(work.notes)}</p>}
+              {selection && <WorkFestivalHighlights en={en} id={selection.id}/>}
               {groups.map((group) => (
                 <section key={group}>
                   <h3>{t(group)}</h3>
