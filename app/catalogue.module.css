@@ -701,3 +701,23 @@
   cursor: pointer;
 }
 .toggle:hover {border-color: var(--accent)}
+
+.poster img.fullPoster {object-fit: contain; background: #080708}
+.closeBar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: 0;
+  pointer-events: none;
+}
+.closeBar .close {
+  pointer-events: auto;
+  width: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgb(12 8 12 / 75%);
+  backdrop-filter: blur(8px);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+.closeBar .close:is(:hover,:focus-visible) {background: #452134; border-color: white}

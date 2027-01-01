@@ -165,6 +165,7 @@ const featuredWorks: Record<string, Work> = {
     "description": "Em 2025, eu disse olá ao mundo. Em 2026, o mundo começou a responder.",
     video: [
       video("dJ-K7Fc46cQ", "Videoclipe · 2026", "Assistir"),
+      video("_kjm23kL9X4", "Trailer de HELLO", "Extras"),
       { id: "DHjSv0jgCrg", title: "Teaser • Episódio 1", group: "Extras", vertical: true },
       { id: "4nXTeoVPmrw", title: "Teaser • Episódio 2", group: "Extras", vertical: true },
     ],
@@ -242,8 +243,13 @@ const featuredWorks: Record<string, Work> = {
   },
   retrospectiva2026: {
     title: "O ano em que Lina Amai saiu das telas",
-    label: "Retrospectiva 2026 · Em breve",
-    description: "A retrospectiva do ano em que Lina chegou aos palcos e às mostras de cinema.",
+    year: 2026,
+    label: "Retrospectiva 2026",
+    poster: "retro26-poster",
+    banner: "retro26-wide",
+    gallery: [["retro26-poster", "Cartaz da Retrospectiva 2026"]],
+    video: [{ id: "ejRG3rzr1n8", title: "Retrospectiva 2026", group: "Retrospectiva", vertical: true }],
+    description: "Do celular às telas de cinema e ao palco do Anhembi. Obrigada por me levarem com vocês.",
   },
   retrospectiva: {
     title: "O ano em que Lina Amai nasceu",
@@ -374,13 +380,13 @@ for (const [key, slugs] of Object.entries(releases)) {
   });
 }
 
-export const highlights = ["hello", "aMensageira", "bonequinha", "333", "pdoom", "supernos", "vicio", "organism"];
+export const highlights = ["hello", "retrospectiva2026", "aMensageira", "bonequinha", "333", "pdoom", "supernos", "vicio"];
 
 export const shelves = {
   watch: ["hello", "333", "pdoom", "supernos", "vicio", "farmarAura", "punctum", "luzNoCodigo", "organism"],
   listen: ["hello", "hello2025", "vicio", "pdoom", "supernosEstudio", "supernos", "333", "farmarAura", "punctum", "luzNoCodigo", "organism", ...tracks.map(([key]) => key)],
-  soon: ["hello", "phope", "infinityPulse", "retrospectiva2026"],
-  extras: ["retrospectiva"],
+  soon: ["hello", "phope", "infinityPulse"],
+  extras: ["retrospectiva2026", "retrospectiva"],
 };
 
 export const acordeiCollection = [

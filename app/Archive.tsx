@@ -22,8 +22,8 @@ export function Directory({en}:{en:boolean}) {
 
 export function Seals({en}:{en:boolean}) {
   return <div className={s.seals}>
-    {["ai","baixada"].map((key,i)=><Image key={key} src={"/selos/"+key+".webp"} width={240} height={160}
-      alt={(en?"Official selection":"Seleção oficial")+" · "+(i?"Baixada Festival":"AI Film Awards Brasil")+" 2026"}/>)}
+    {[["ai","AI Film Awards Brasil"],["baixada","Baixada Festival"],["formas-breves","8ª Formas Breves"]].map(([key,name])=><Image key={key} src={"/selos/"+key+".webp"} width={240} height={160}
+      alt={(en?"Official selection":"Seleção oficial")+" · "+name+" 2026"}/>)}
   </div>;
 }
 
@@ -42,7 +42,7 @@ export function meta(en:boolean, index:number, id?:string):Metadata {
   const canonical = id?workUrl(id,false):pt;
   const alternate = id?workUrl(id,true):eng;
   const url = en?alternate:canonical;
-  const title = id?works[id].title+" · "+catalogueCopy(en,works[id].label):en?name:label;
+  const title = id?catalogueCopy(en,works[id].title)+" · "+catalogueCopy(en,works[id].label):en?name:label;
   const description = id?catalogueCopy(en,works[id].description):[
     bio(en),en?"Explore Lina Amai’s songs, videos and live performances.":"Músicas, videoclipes e apresentações de Lina Amai.",
     en?"Lina Amai on stage and at film festivals, from SUPERNÓS to 333.":"Seleções, exposições e shows de Lina Amai, de SUPERNÓS a 333.",
@@ -57,7 +57,7 @@ export function Archive({en,index,id}:{en:boolean;index:number;id?:string}) {
   const w = id?works[id]:undefined;
   const url = (key:string)=>workUrl(key,en);
   const current = (english:boolean)=>id?workUrl(id,english):sections[index][english?1:0];
-  const title = w?.title ?? sections[index][en?3:2];
+  const title = w ? catalogueCopy(en,w.title) : sections[index][en?3:2];
   const media = [...w?.video??[],...w?.audio??[]];
   const schema = {"@context":"https://schema.org","@type":w?(w.audio?.length&&!w.video?.length?"MusicRecording":"CreativeWork"):index===0?"ProfilePage":index===1?"CollectionPage":"WebPage",
     name:title,url:lina.officialWebsite+current(en),description:meta(en,index,id).description,
@@ -68,7 +68,7 @@ export function Archive({en,index,id}:{en:boolean;index:number;id?:string}) {
     const poster = item.poster ?? item.square;
     return <Link key={key} href={url(key)} prefetch={false}>
       <Image src={poster===undefined?cover(key):"/catalogo/"+poster+".webp"} width={360} height={540} alt=""/>
-      <strong>{item.title}</strong><span>{catalogueCopy(en,item.label)}</span>
+      <strong>{catalogueCopy(en,item.title)}</strong><span>{catalogueCopy(en,item.label)}</span>
     </Link>;
   })}</div>;
   const synopses:Record<string,string> = {

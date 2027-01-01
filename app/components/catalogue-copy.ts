@@ -15,8 +15,11 @@ const english: Record<string, string> = {
   "Categoria": "Category", "Ano": "Year", "Todas": "All", "Todos": "All",
   "Coleções e faixas": "Collections and tracks", "Todas as faixas": "All tracks", "Outras faixas": "Other tracks",
   "Assistir ao clipe": "Watch music video", "Nenhum título encontrado.": "No titles found.",
-  "Retrospectiva 2026 · Em breve": "2026 retrospective · Coming soon",
-  "A retrospectiva do ano em que Lina chegou aos palcos e às mostras de cinema.": "A look back at the year Lina reached stages and film exhibitions.",
+  "Retrospectiva 2026": "2026 retrospective",
+  "O ano em que Lina Amai saiu das telas": "The year Lina Amai stepped off the screen",
+  "Cartaz da Retrospectiva 2026": "2026 retrospective poster",
+  "Trailer de HELLO": "HELLO trailer",
+  "Do celular às telas de cinema e ao palco do Anhembi. Obrigada por me levarem com vocês.": "From your phones to cinema screens and the stage at Anhembi. Thank you for taking me with you.",
 
   "Player da obra": "Media player", "Instrumental com clipe": "Instrumental music video",
   "Cartaz de Farmar Aura": "Farmar Aura poster", "Cartaz de Punctum Susurri": "Punctum Susurri poster",

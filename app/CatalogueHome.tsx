@@ -40,14 +40,22 @@ export default function CatalogueHome({ en = false }: { en?: boolean }) {
             <div className={styles.eventCards}>
               <article>
                 <p className={styles.accent}>{en ? "Dec 7–10, 2026 · Pinheiro, Maranhão" : "7 a 10 dez 2026 · Pinheiro, Maranhão"}</p>
+                <Image src="/selos/baixada.webp" alt="" width={126} height={84} />
                 <h3>333 · 3º Baixada Festival de Cinema</h3>
                 <p>{en ? "Official selection. " : "Seleção oficial. "}</p>
               </article>
               <article>
                 <p className={styles.accent}>{en ? "Through Dec 30, 2026 · Rio de Janeiro" : "Até 30 dez 2026 · Rio de Janeiro"}</p>
+                <Image src="/selos/formas-breves.webp" alt={en ? "Official selection" : "Seleção oficial"} width={126} height={84} />
                 <h3>333 · VIII Festival Formas Breves</h3>
                 <p><strong>{en ? "Gallery 3, Petrobras Futuros" : "Galeria 3, Petrobras Futuros"}</strong></p>
                 <p><a className={styles.textLink} href="https://www.petrobrasfuturos.com.br/programacao/festival-formas-breves/">{en ? "Official exhibition program" : "Programação oficial da mostra"}</a></p>
+              </article>
+              <article>
+                <p className={styles.accent}>{en ? "Nov 6–8, 2026 · São Paulo" : "6 a 8 nov 2026 · São Paulo"}</p>
+                <Image src="/selos/ai.webp" alt="" width={126} height={84} />
+                <h3>333 · AI Film Awards Brasil</h3>
+                <p>{en ? "Official selection" : "Seleção oficial"} · Itaú Cultural</p>
               </article>
             </div>
           </section>
