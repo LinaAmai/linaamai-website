@@ -36,6 +36,27 @@ export function Shop({ en = false }: { en?: boolean }) {
           </section>
         </div>
       </div>
+      <section className={styles.shopVideos} aria-labelledby="mini-films">
+        <h2 id="mini-films">{en ? "Mini Lina on screen" : "Mini Lina em cena"}</h2>
+        <div>
+          {["ts1DxI4ZKGQ", "IhwI2eUEDjg"].map((id, i) => (
+            <figure key={id}>
+              <iframe
+                title={`Mini Lina · ${en ? "Film" : "Filme"} 0${i + 1}`}
+                src={`https://www.youtube-nocookie.com/embed/${id}`}
+                loading="lazy"
+                allow="encrypted-media; picture-in-picture"
+                allowFullScreen
+              />
+              <figcaption>
+                <a className={styles.textLink} href={`https://youtube.com/shorts/${id}`}>
+                  {en ? "Watch on YouTube" : "Assistir no YouTube"} · 0{i + 1} ↗
+                </a>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }

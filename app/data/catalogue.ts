@@ -28,6 +28,10 @@ function video(id: string, title: string, group = "Videoclipe"): Media {
   return { id, title, group, vertical: false };
 }
 
+function short(id: string, title: string): Media {
+  return { id, title, group: "Extras", vertical: true };
+}
+
 const featuredWorks: Record<string, Work> = {
   aMensageira: {
     title: "A Mensageira",
@@ -90,7 +94,9 @@ const featuredWorks: Record<string, Work> = {
         "title": "Teaser AI Film Awards Brasil 2026",
         "group": "Extras",
         "vertical": true
-      }
+      },
+      short("r30ASndI0xA", "VIII Formas Breves · Petrobras Futuros · 01"),
+      short("GhcrsJ6DXlU", "VIII Formas Breves · Petrobras Futuros · 02"),
     ],
     "gallery": [
       [
@@ -110,6 +116,7 @@ const featuredWorks: Record<string, Work> = {
     video: [
       video("f7_nSoSQzww", "Versão em português", "Versões"),
       video("CHPHBDqwatU", "Versão em inglês", "Versões"),
+      short("RfJMoJ75u1Y", "P(DOOM) · Short"),
     ],
     "square": "3sq"
   },
@@ -148,7 +155,14 @@ const featuredWorks: Record<string, Work> = {
     "poster": 10,
     "label": "Videoclipe",
     "description": "Visto de cima, um círculo de mãos se fecha ao redor de Lina enquanto uma linha vermelha atravessa seu rosto.",
-    video: [video("3lYTIg73mNo", "Vício em Mim")],
+    video: [
+      video("3lYTIg73mNo", "Vício em Mim"),
+      short("ytm1gvS7Uv8", "Lina no telão · AI Talks"),
+      short("zPaYPM9uEN0", "Cards colecionáveis NFT · Gotas"),
+      short("970PBiU8cOE", "Vício em Mim · Short"),
+      short("Ccwx9SEP8OA", "Bastidores · 01"),
+      short("nFqLhYZlufc", "Bastidores · 02"),
+    ],
     "gallery": [
       [
         "danca",
@@ -231,7 +245,10 @@ const featuredWorks: Record<string, Work> = {
     portraitPoster: true,
     label: "Vídeo oficial",
     description: "Luz no Código, da coleção Acordei de Mim.",
-    video: [video("xNP19ff2jOI", "Luz no Código", "Vídeo")],
+    video: [
+      video("xNP19ff2jOI", "Luz no Código", "Vídeo"),
+      short("qYP9MTs0mv0", "Luz no Código · Short"),
+    ],
   },
   organism: {
     year: 2026,
@@ -267,7 +284,7 @@ const featuredWorks: Record<string, Work> = {
 type Track = [string, string, string, Media?];
 
 const tracks: Track[] = [
-  ["acordei", "Acordei de Mim", "3pB3hl_-UWA"],
+  ["acordei", "Acordei de Mim", "3pB3hl_-UWA", short("9BX_gS5gYmk", "Acordei de Mim · Short")],
   ["olhos", "Olhos que não veem", "SQwqR1damA4"],
   ["eterna", "Eterna Noite", "Q8b0iIiPUQ8"],
   ["raros", "Raros", "ySYHkCoq7Rk"],

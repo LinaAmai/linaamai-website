@@ -18,9 +18,9 @@ export function WorkMedia({media,en,hello}:{media:Media[];en:boolean;hello:boole
       {upcoming && <strong>{dateLabel(en)}</strong>}
       <Premiere en={en} className={s.cta}/>
     </div>}
-    <iframe ref={frame} title={t(current.title)} src={"https://www.youtube-nocookie.com/embed/"+current.id} allowFullScreen loading="lazy"/>
+    <iframe className={current.vertical ? s.vertical : undefined} ref={frame} title={t(current.title)} src={"https://www.youtube-nocookie.com/embed/"+current.id} allowFullScreen loading="lazy"/>
     {media.length>1 && <>
-      <h2>{en?"Choose a version":"Escolha uma versão"}</h2>
+      <h2>{media.some(m => m.group === "Extras") ? (en ? "Versions and extras" : "Versões e extras") : (en ? "Choose a version" : "Escolha uma versão")}</h2>
       <div className={s.choices}>{media.map((m,i)=>
         <button type="button" key={m.id} aria-pressed={i===index} onClick={()=>{
           choose(i);

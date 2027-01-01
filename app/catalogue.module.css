@@ -721,3 +721,29 @@
   line-height: 1;
 }
 .closeBar .close:is(:hover,:focus-visible) {background: #452134; border-color: white}
+
+.shopVideos {
+  max-width: 72rem;
+  margin: 3rem auto 0;
+  border-top: 1px solid var(--line);
+  padding-top: 2rem;
+  text-align: center;
+}
+.shopVideos h2 {font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700}
+.shopVideos > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 2rem;
+  max-width: 46rem;
+  margin: 1.5rem auto 0;
+}
+.shopVideos figure {margin: 0}
+.shopVideos iframe {
+  display: block;
+  width: min(100%, 22rem, 44vh);
+  aspect-ratio: 9 / 16;
+  margin: 0 auto .8rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #080608;
+}

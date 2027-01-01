@@ -1,4 +1,8 @@
 const english: Record<string, string> = {
+  "Lina no telão · AI Talks": "Lina on the big screen · AI Talks",
+  "Cards colecionáveis NFT · Gotas": "Collectible NFT cards · Gotas",
+  "Bastidores · 01": "Behind the scenes · 01",
+  "Bastidores · 02": "Behind the scenes · 02",
   "Videoclipe · 2026": "Music video · 2026",
   "A primeira versão de HELLO, disponível no YouTube.": "The original HELLO, available on YouTube.",
   "Em 2025, eu disse olá ao mundo. Em 2026, o mundo começou a responder.": "In 2025, I said hello to the world. In 2026, the world began to answer.",

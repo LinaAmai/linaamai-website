@@ -49,3 +49,10 @@
  .nav a {padding:.5rem .7rem;font-size:.82rem}
  .body {padding-top:1.4rem}
 }
+
+.body iframe.vertical {
+  display: block;
+  width: min(100%, 24rem, 43vh);
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+}
