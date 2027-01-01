@@ -87,6 +87,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
   const [selection, setSelection] = useState<{ id: string; mode: Mode }>();
   const [mediaIndex, setMediaIndex] = useState<number>();
   const dialog = useRef<HTMLDialogElement>(null);
+  const backdropPress = useRef(false);
   const trigger = useRef<HTMLElement | null>(null);
   const featured = works[highlight];
   const heroArt: Record<string, string> = { hello: "hello-wide", "333": "333-wide", bonequinha: "mini-wide" };
@@ -158,11 +159,11 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
             <button className={styles.card} key={key} onClick={() => openWork(key, mode)}>
               <span data-framed={framed || undefined} style={framed ? {backgroundImage: "url("+cover+")"} : undefined} className={mode === "listen" ? styles.square : mode === "extras" || mode === "soon" || item.portraitPoster || typeof item.poster === "number" ? styles.poster : styles.landscape}>
                 {cover
-                  ? <Image src={cover} unoptimized={cover.startsWith("data:")} alt="" fill sizes="(max-width: 640px) 44vw, 240px" />
+                  ? <Image className={key === "retrospectiva2026" ? styles.fullPoster : undefined} src={cover} unoptimized={cover.startsWith("data:")} alt="" fill sizes="(max-width: 640px) 44vw, 240px" />
                   : <span className={styles.pendingArtwork} aria-hidden="true">{item.title}</span>}
               </span>
               <span className={styles.cardCopy}>
-                <strong>{item.title}</strong>
+                <strong>{t(item.title)}</strong>
                 <span>{key === "hello" && upcoming ? dateLabel(en) : t(item.label)}</span>
               </span>
             </button>
@@ -190,8 +191,8 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
             const isShopHighlight = id === "bonequinha";
             return (
               <div key={id} className={styles.heroCopy} aria-hidden={id !== highlight} inert={id !== highlight}>
-                <p className={styles.accent}>{isShopHighlight ? "Eureka Studio 3D · " : ""}{id === "hello" && upcoming ? dateLabel(en) : t(slide.label)}</p>
-                <h2>{isShopHighlight ? "Mini Lina" : slide.title}</h2>
+                <p className={styles.accent}>{isShopHighlight ? "Lina Amai · " : ""}{id === "retrospectiva2026" ? t(slide.title) : id === "hello" && upcoming ? dateLabel(en) : t(slide.label)}</p>
+                <h2>{isShopHighlight ? "Mini Lina" : id === "retrospectiva2026" ? "2026" : slide.title}</h2>
                 <p>{isShopHighlight ? t("Sempre morei na sua tela. Agora posso morar no seu mundo?") : drafts[id]?.[en ? "descriptionEn" : "description"] || t(slide.description)}
                 {isShopHighlight && <small>{en ? "Illustration • Figurine in production" : "Imagem ilustrativa • Peça em produção"}</small>}</p>
                 <div className={styles.actions}>
@@ -216,7 +217,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
           </button>
           <div ref={strip} className={styles.highlights} aria-label={t("Escolher destaque")}>
             {highlights.map((id) => (
-              <button key={id} aria-pressed={highlight === id} onClick={() => setHighlight(id)}>{t(works[id].title)}</button>
+              <button key={id} aria-pressed={highlight === id} onClick={() => setHighlight(id)}>{t(id === "retrospectiva2026" ? works[id].label : works[id].title)}</button>
             ))}
           </div>
         </div>
@@ -285,22 +286,31 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
 
       <dialog
         ref={dialog}
+        onPointerDown={event => {
+          backdropPress.current = event.target === event.currentTarget;
+        }}
+        onClick={event => {
+          if (backdropPress.current && event.target === event.currentTarget) event.currentTarget.close();
+          backdropPress.current = false;
+        }}
         className={styles.detail}
-        aria-label={work?.title ?? t("Ficha da obra")}
+        aria-label={work ? t(work.title) : t("Ficha da obra")}
         onClose={() => {
           setSelection(undefined);
           setMediaIndex(undefined);
-          trigger.current?.focus();
+          trigger.current?.focus({ preventScroll: true });
         }}
       >
         {work && (
           <>
+            <div className={styles.closeBar}>
+              <button className={styles.close} aria-label={t("Fechar")} title={t("Fechar")} onClick={() => dialog.current?.close()}>×</button>
+            </div>
             <div className={styles.detailHero}>
               {work.banner !== undefined && <Image src={artwork(work.banner)} alt="" fill sizes="(max-width: 920px) 94vw, 900px" />}
-              <button className={styles.close} onClick={() => dialog.current?.close()}>{t("Fechar")}</button>
               <div>
                 <p className={styles.accent}>{selection?.id === "hello" && upcoming ? dateLabel(en) : t(work.label)}</p>
-                <h2>{work.title}</h2>
+                <h2>{t(work.title)}</h2>
                 <p>{(selection && drafts[selection.id]?.[en ? "descriptionEn" : "description"]) || t(work.description)}</p>
                 {selection && selection.id !== "bonequinha" && <Link className={styles.textLink} href={workUrl(selection.id, en)}>{en ? "Full work details" : "Ficha completa da obra"} →</Link>}
               </div>

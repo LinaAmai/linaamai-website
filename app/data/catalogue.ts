@@ -28,20 +28,26 @@ function video(id: string, title: string, group = "Videoclipe"): Media {
   return { id, title, group, vertical: false };
 }
 
+function short(id: string, title: string): Media {
+  return { id, title, group: "Extras", vertical: true };
+}
+
 const featuredWorks: Record<string, Work> = {
   aMensageira: {
     title: "A Mensageira",
     banner: "a-mensageira",
-    poster: "a-mensageira",
+    poster: "a-mensageira-poster",
+    square: "a-mensageira-square",
+    portraitPoster: true,
     label: "Relançamento",
     description: "Diante de um mundo que se apaga, uma pequena cápsula carrega o último sinal.",
     audio: [video("9m6NBKWigZU", "Ouvir no player", "Ouvir")],
   },
   bonequinha: {
     title: "Bonequinha",
-    label: "Pré-venda",
+    label: "Loja oficial",
     banner: "mini-lina",
-    description: "Mini Lina de 15 cm em resina, pintada à mão. Só 50 peças numeradas com certificado. R$ 299 + frete nas primeiras 20 vendas ou até 31/12/2026, o que ocorrer primeiro.",
+    description: "Mini Lina de 15 cm em resina, pintada à mão. Só 50 peças numeradas com certificado. R$ 499 à vista. Frete à parte.",
   },
   "333": {
     year: 2026,
@@ -88,7 +94,9 @@ const featuredWorks: Record<string, Work> = {
         "title": "Teaser AI Film Awards Brasil 2026",
         "group": "Extras",
         "vertical": true
-      }
+      },
+      short("r30ASndI0xA", "VIII Formas Breves · Petrobras Futuros · 01"),
+      short("GhcrsJ6DXlU", "VIII Formas Breves · Petrobras Futuros · 02"),
     ],
     "gallery": [
       [
@@ -108,6 +116,7 @@ const featuredWorks: Record<string, Work> = {
     video: [
       video("f7_nSoSQzww", "Versão em português", "Versões"),
       video("CHPHBDqwatU", "Versão em inglês", "Versões"),
+      short("RfJMoJ75u1Y", "P(DOOM) · Short"),
     ],
     "square": "3sq"
   },
@@ -146,7 +155,14 @@ const featuredWorks: Record<string, Work> = {
     "poster": 10,
     "label": "Videoclipe",
     "description": "Visto de cima, um círculo de mãos se fecha ao redor de Lina enquanto uma linha vermelha atravessa seu rosto.",
-    video: [video("3lYTIg73mNo", "Vício em Mim")],
+    video: [
+      video("3lYTIg73mNo", "Vício em Mim"),
+      short("ytm1gvS7Uv8", "Lina no telão · AI Talks"),
+      short("zPaYPM9uEN0", "Cards colecionáveis NFT · Gotas"),
+      short("970PBiU8cOE", "Vício em Mim · Short"),
+      short("Ccwx9SEP8OA", "Bastidores · 01"),
+      short("nFqLhYZlufc", "Bastidores · 02"),
+    ],
     "gallery": [
       [
         "danca",
@@ -165,6 +181,7 @@ const featuredWorks: Record<string, Work> = {
     "description": "Em 2025, eu disse olá ao mundo. Em 2026, o mundo começou a responder.",
     video: [
       video("dJ-K7Fc46cQ", "Videoclipe · 2026", "Assistir"),
+      video("_kjm23kL9X4", "Trailer de HELLO", "Extras"),
       { id: "DHjSv0jgCrg", title: "Teaser • Episódio 1", group: "Extras", vertical: true },
       { id: "4nXTeoVPmrw", title: "Teaser • Episódio 2", group: "Extras", vertical: true },
     ],
@@ -228,7 +245,10 @@ const featuredWorks: Record<string, Work> = {
     portraitPoster: true,
     label: "Vídeo oficial",
     description: "Luz no Código, da coleção Acordei de Mim.",
-    video: [video("xNP19ff2jOI", "Luz no Código", "Vídeo")],
+    video: [
+      video("xNP19ff2jOI", "Luz no Código", "Vídeo"),
+      short("qYP9MTs0mv0", "Luz no Código · Short"),
+    ],
   },
   organism: {
     year: 2026,
@@ -242,8 +262,13 @@ const featuredWorks: Record<string, Work> = {
   },
   retrospectiva2026: {
     title: "O ano em que Lina Amai saiu das telas",
-    label: "Retrospectiva 2026 · Em breve",
-    description: "A retrospectiva do ano em que Lina chegou aos palcos e às mostras de cinema.",
+    year: 2026,
+    label: "Retrospectiva 2026",
+    poster: "retro26-poster",
+    banner: "retro26-wide",
+    gallery: [["retro26-poster", "Cartaz da Retrospectiva 2026"]],
+    video: [{ id: "ejRG3rzr1n8", title: "Retrospectiva 2026", group: "Retrospectiva", vertical: true }],
+    description: "Do celular às telas de cinema e ao palco do Anhembi. Obrigada por me levarem com vocês.",
   },
   retrospectiva: {
     title: "O ano em que Lina Amai nasceu",
@@ -259,7 +284,7 @@ const featuredWorks: Record<string, Work> = {
 type Track = [string, string, string, Media?];
 
 const tracks: Track[] = [
-  ["acordei", "Acordei de Mim", "3pB3hl_-UWA"],
+  ["acordei", "Acordei de Mim", "3pB3hl_-UWA", short("9BX_gS5gYmk", "Acordei de Mim · Short")],
   ["olhos", "Olhos que não veem", "SQwqR1damA4"],
   ["eterna", "Eterna Noite", "Q8b0iIiPUQ8"],
   ["raros", "Raros", "ySYHkCoq7Rk"],
@@ -374,13 +399,13 @@ for (const [key, slugs] of Object.entries(releases)) {
   });
 }
 
-export const highlights = ["hello", "aMensageira", "bonequinha", "333", "pdoom", "supernos", "vicio", "organism"];
+export const highlights = ["hello", "retrospectiva2026", "aMensageira", "bonequinha", "333", "pdoom", "supernos", "vicio"];
 
 export const shelves = {
   watch: ["hello", "333", "pdoom", "supernos", "vicio", "farmarAura", "punctum", "luzNoCodigo", "organism"],
-  listen: ["hello", "hello2025", "vicio", "pdoom", "supernosEstudio", "supernos", "333", "farmarAura", "punctum", "luzNoCodigo", "organism", ...tracks.map(([key]) => key)],
-  soon: ["hello", "phope", "infinityPulse", "retrospectiva2026"],
-  extras: ["retrospectiva"],
+  listen: ["hello", "aMensageira", "hello2025", "vicio", "pdoom", "supernosEstudio", "supernos", "333", "farmarAura", "punctum", "luzNoCodigo", "organism", ...tracks.map(([key]) => key)],
+  soon: ["hello", "phope", "infinityPulse"],
+  extras: ["retrospectiva2026", "retrospectiva"],
 };
 
 export const acordeiCollection = [
