@@ -4,10 +4,10 @@ const english: Record<string, string> = {
   "Em 2025, eu disse olá ao mundo. Em 2026, o mundo começou a responder.": "In 2025, I said hello to the world. In 2026, the world began to answer.",
   "Relançamento": "Re-release",
   "Diante de um mundo que se apaga, uma pequena cápsula carrega o último sinal.": "As a world fades away, a small capsule carries its final signal.",
-  "Pré-venda": "Pre-order", "Bonequinha": "Figurine",
+  "Loja oficial": "Official shop", "Bonequinha": "Figurine",
   "Sempre morei na sua tela. Agora posso morar no seu mundo?": "I’ve always lived on your screen. Can I live in your world now?",
   "Conhecer a bonequinha": "Explore the figurine",
-  "Mini Lina de 15 cm em resina, pintada à mão. Só 50 peças numeradas com certificado. R$ 299 + frete nas primeiras 20 vendas ou até 31/12/2026, o que ocorrer primeiro.": "15 cm hand-painted resin Mini Lina. Just 50 numbered pieces with certificates. R$ 299 + shipping for the first 20 sales or through December 31, 2026, whichever comes first.",
+  "Mini Lina de 15 cm em resina, pintada à mão. Só 50 peças numeradas com certificado. R$ 499 à vista. Frete à parte.": "15 cm hand-painted resin Mini Lina. Just 50 numbered pieces with certificates. R$ 499 in one payment. Shipping is extra.",
 
   "Versão de estúdio": "Studio version", "Ouvir a versão de estúdio": "Listen to the studio version",
   "Teaser • Episódio 1": "Teaser • Episode 1", "Teaser • Episódio 2": "Teaser • Episode 2", "Ver teaser": "Watch teaser", "Pausar rotação": "Pause rotation",

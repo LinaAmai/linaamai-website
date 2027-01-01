@@ -77,7 +77,9 @@ export function Archive({en,index,id}:{en:boolean;index:number;id?:string}) {
     phope:t("Depois de P(DOOM), Lina inverte a pergunta. Se podemos estimar a chance de tudo dar errado, que escolhas aumentam a probabilidade de um futuro juntos?","After P(DOOM), Lina turns the question around. If we can estimate the odds of disaster, which choices improve our chances of a future together?"),
     supernos:t("No Distrito Anhembi, em São Paulo, Lina canta no telão. Cinco dançarinos do SK-Projects levam seus movimentos ao palco. Por uma música, os dois lados da tela dividem a mesma coreografia.","At Distrito Anhembi in São Paulo, Lina sings on the big screen. Five SK-Projects dancers bring her movements to the stage. For one song, both sides of the screen share a choreography."),
   };
-  const related = id && acordeiCollection.includes(id)?acordeiCollection:
+  const related = id === "retrospectiva" || id === "retrospectiva2026"
+    ? ["retrospectiva2026", "retrospectiva", "aMensageira", "hello", "333"]
+    : id && acordeiCollection.includes(id)?acordeiCollection:
     id && ["hello","333","pdoom","phope"].includes(id)?["hello","pdoom","phope","333"]:
     id?.startsWith("supernos")?["supernos","supernosEstudio"]:["aMensageira","hello","333"];
   return <main className={s.page} lang={en?"en":"pt-BR"}>

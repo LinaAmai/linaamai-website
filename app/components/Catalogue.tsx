@@ -191,7 +191,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
             const isShopHighlight = id === "bonequinha";
             return (
               <div key={id} className={styles.heroCopy} aria-hidden={id !== highlight} inert={id !== highlight}>
-                <p className={styles.accent}>{isShopHighlight ? "Eureka Studio 3D · " : ""}{id === "retrospectiva2026" ? t(slide.title) : id === "hello" && upcoming ? dateLabel(en) : t(slide.label)}</p>
+                <p className={styles.accent}>{isShopHighlight ? "Lina Amai · " : ""}{id === "retrospectiva2026" ? t(slide.title) : id === "hello" && upcoming ? dateLabel(en) : t(slide.label)}</p>
                 <h2>{isShopHighlight ? "Mini Lina" : id === "retrospectiva2026" ? "2026" : slide.title}</h2>
                 <p>{isShopHighlight ? t("Sempre morei na sua tela. Agora posso morar no seu mundo?") : drafts[id]?.[en ? "descriptionEn" : "description"] || t(slide.description)}
                 {isShopHighlight && <small>{en ? "Illustration • Figurine in production" : "Imagem ilustrativa • Peça em produção"}</small>}</p>

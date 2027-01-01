@@ -32,16 +32,18 @@ const featuredWorks: Record<string, Work> = {
   aMensageira: {
     title: "A Mensageira",
     banner: "a-mensageira",
-    poster: "a-mensageira",
+    poster: "a-mensageira-poster",
+    square: "a-mensageira-square",
+    portraitPoster: true,
     label: "Relançamento",
     description: "Diante de um mundo que se apaga, uma pequena cápsula carrega o último sinal.",
     audio: [video("9m6NBKWigZU", "Ouvir no player", "Ouvir")],
   },
   bonequinha: {
     title: "Bonequinha",
-    label: "Pré-venda",
+    label: "Loja oficial",
     banner: "mini-lina",
-    description: "Mini Lina de 15 cm em resina, pintada à mão. Só 50 peças numeradas com certificado. R$ 299 + frete nas primeiras 20 vendas ou até 31/12/2026, o que ocorrer primeiro.",
+    description: "Mini Lina de 15 cm em resina, pintada à mão. Só 50 peças numeradas com certificado. R$ 499 à vista. Frete à parte.",
   },
   "333": {
     year: 2026,
@@ -384,7 +386,7 @@ export const highlights = ["hello", "retrospectiva2026", "aMensageira", "bonequi
 
 export const shelves = {
   watch: ["hello", "333", "pdoom", "supernos", "vicio", "farmarAura", "punctum", "luzNoCodigo", "organism"],
-  listen: ["hello", "hello2025", "vicio", "pdoom", "supernosEstudio", "supernos", "333", "farmarAura", "punctum", "luzNoCodigo", "organism", ...tracks.map(([key]) => key)],
+  listen: ["hello", "aMensageira", "hello2025", "vicio", "pdoom", "supernosEstudio", "supernos", "333", "farmarAura", "punctum", "luzNoCodigo", "organism", ...tracks.map(([key]) => key)],
   soon: ["hello", "phope", "infinityPulse"],
   extras: ["retrospectiva2026", "retrospectiva"],
 };
