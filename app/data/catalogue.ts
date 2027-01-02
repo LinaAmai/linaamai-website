@@ -399,7 +399,7 @@ for (const [key, slugs] of Object.entries(releases)) {
   });
 }
 
-export const highlights = ["hello", "retrospectiva2026", "aMensageira", "bonequinha", "333", "pdoom", "supernos", "vicio"];
+export const highlights = ["rex", "turquoise", "hello", "retrospectiva2026", "aMensageira", "bonequinha", "333", "pdoom", "supernos", "vicio"];
 
 export const shelves = {
   watch: ["hello", "333", "pdoom", "supernos", "vicio", "farmarAura", "punctum", "luzNoCodigo", "organism"],

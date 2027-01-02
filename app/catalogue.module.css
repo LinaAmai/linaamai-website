@@ -702,7 +702,7 @@
 }
 .toggle:hover {border-color: var(--accent)}
 
-.poster img.fullPoster {object-fit: contain; background: #080708}
+
 .closeBar {
   position: sticky;
   top: 0;
@@ -747,3 +747,12 @@
   border-radius: 1rem;
   background: #080608;
 }
+
+.rotation .highlights {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-block: .35rem;
+  scrollbar-width: thin;
+  scrollbar-color: #704257 transparent;
+}
+.rotation .highlights button {flex-shrink: 0;white-space:nowrap}
