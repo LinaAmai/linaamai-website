@@ -1,4 +1,5 @@
-import { Directory, Seals } from "./Archive";
+import { Directory } from "./Archive";
+import { InternationalFestivalRecords, Seals } from "./components/FestivalAchievements";
 import Image from "next/image";
 import Link from "next/link";
 import Catalogue from "./components/Catalogue";
@@ -38,6 +39,7 @@ export default function CatalogueHome({ en = false }: { en?: boolean }) {
           <section id="agenda" className={styles.agenda}>
             <h2>{en ? "Events" : "Agenda"}</h2>
             <div className={styles.eventCards}>
+              <InternationalFestivalRecords en={en} home accentClassName={styles.accent} linkClassName={styles.textLink}/>
               <article>
                 <p className={styles.accent}>{en ? "Dec 7–10, 2026 · Pinheiro, Maranhão" : "7 a 10 dez 2026 · Pinheiro, Maranhão"}</p>
                 <Image src="/selos/baixada.webp" alt="" width={126} height={84} />

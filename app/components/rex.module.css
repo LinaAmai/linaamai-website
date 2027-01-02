@@ -1,0 +1,27 @@
+.guide {min-height:100vh;background:#100b10;color:#fdf4ee;padding:1.5rem max(5vw,calc((100vw - 58rem)/2)) 4rem;line-height:1.55}
+.guide nav,.guide footer {display:flex;align-items:center;justify-content:space-between;gap:1rem;color:#ffcb8b}
+.guide header {border-radius:1rem;margin-block:1.5rem;padding:clamp(1.2rem,4vw,3rem);background:linear-gradient(90deg,#100908 0%,#100908da 43%,transparent 75%),url('/catalogo/rex-wide.webp') center 30%/cover}
+.guide header p,.guide h1 {max-width:54%;text-wrap:balance}
+.guide h1 {font-size:clamp(2rem,4vw,3.6rem);line-height:1.03;margin:.65rem 0 1rem;font-weight:750;letter-spacing:-.045em}
+.guide small,.guide h2,.guide aside {color:#ffcf90}
+.guide h2 {font-size:1.35rem;font-weight:650}
+.guide ol {list-style:decimal;padding-inline-start:1.4rem;margin:1rem 0}
+.guide li {padding:.2rem .5rem}
+.guide li::marker {color:#ffcf90;font-weight:bold}
+.guide aside {border-left:3px solid #edb675;padding:.8rem 1rem;background:#281a17}
+.films {display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.6rem 0}
+.films a {display:grid;gap:.55rem;background:#251922;border-radius:.85rem;overflow:hidden;padding-bottom:1rem;text-align:center}
+.films img {width:100%;aspect-ratio:2/3;object-fit:cover;height:auto}
+.films span {margin:auto;padding:.5rem 1rem;color:#241511;background:#ffcf90;border-radius:.5rem;font-weight:650}
+.films a:is(:hover,:focus-visible) {outline:2px solid #ffcf90}
+.guide footer {border-top:1px solid #513d34;padding-top:1.5rem;color:#e9dacf}
+.guide footer img {max-width:25%}
+@media(max-width:640px) {
+ .guide header {background:linear-gradient(0deg,#100b10 0%,#100b10 44%,transparent 70%),url('/catalogo/rex-wide.webp') top center/100% auto no-repeat;padding:39vw 0 0}
+ .guide header p,.guide h1 {max-width:100%}
+ .films {grid-template-columns:1fr}
+ .films a {grid-template-columns:5rem 1fr auto;align-items:center;text-align:left;padding:0 .65rem 0 0}
+ .films span {padding:.55rem}
+ .guide footer {flex-wrap:wrap;justify-content:center}
+ .guide footer img {max-width:44%}
+}

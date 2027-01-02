@@ -4,7 +4,7 @@ import { sections, ids, workUrl } from "./data/archive";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const absolute = (path: string) => new URL(path, lina.officialWebsite).href;
-  return [["/", "/en"], ["/imersao", "/en/immersion"], ["/loja", "/en/shop"],
+  return [["/", "/en"], ["/imersao", "/en/immersion"], ["/loja", "/en/shop"], ["/agenda/rextrix","/en/events/rextrix"],
     ...sections.map(([pt,en]) => [pt,en]),
     ...ids.map(id => [workUrl(id,false),workUrl(id,true)])
   ].flatMap(([pt,en]) => [pt,en].map(path => ({

@@ -1,5 +1,6 @@
 "use client";
 
+import { useVoting } from "./Voting";
 import { Premiere, dateLabel, usePremiere } from "./Premiere";
 import { workUrl } from "../data/archive";
 import Image from "next/image";
@@ -7,6 +8,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { acordeiCollection, highlights, shelves, watchCategories, works } from "../data/catalogue";
 import { catalogueCopy } from "./catalogue-copy";
+import { WorkFestivalHighlights } from "./FestivalAchievements";
 import styles from "../catalogue.module.css";
 
 const motionQuery = "(prefers-reduced-motion: reduce)";
@@ -89,8 +91,26 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const backdropPress = useRef(false);
   const trigger = useRef<HTMLElement | null>(null);
-  const featured = works[highlight];
-  const heroArt: Record<string, string> = { hello: "hello-wide", "333": "333-wide", bonequinha: "mini-wide" };
+  const voting = useVoting();
+  const festivals: Record<string, {title:string; label:string; description:string; href:string; action:string; banner:string}> = {
+    rex: {
+      title: "RexTrix", banner: "rex-wide",
+      label: "SVAIFF × RexTrix 2026 · Audience Choice",
+      description: voting
+        ? (en ? "333, HELLO and Vício em Mim are in the international catalogue. Will you vote for your favourite?" : "333, HELLO e Vício em Mim estão no catálogo internacional. Qual deles ganha seu voto?")
+        : (en ? "Discover the three music videos selected for the online catalogue." : "Conheça os três clipes selecionados para o catálogo online."),
+      href: en ? "/en/events/rextrix" : "/agenda/rextrix",
+      action: voting ? (en ? "How to vote" : "Como votar") : (en ? "View catalogue" : "Ver catálogo"),
+    },
+    turquoise: {
+      title: "Turquoise", banner: "tur-wide",
+      label: en ? "Turquoise AIFF · Türkiye" : "Turquoise AIFF · Turquia",
+      description: en ? "333 is an official selection in the international AI music video competition in Ankara. January 15–16, 2027." : "333 integra a seleção oficial da competição internacional de videoclipes com IA em Ancara, nos dias 15 e 16 de janeiro de 2027.",
+      href: "#turquoise", action: en ? "Festival details" : "Ver na agenda",
+    },
+  };
+  const featured = festivals[highlight] ?? works[highlight];
+  const heroArt: Record<string, string> = { pdoom: "pdoom-wide", hello: "hello-wide", "333": "333-wide", bonequinha: "mini-wide" };
 
   const work = selection && works[selection.id];
   const media = selection?.mode === "listen" && selection.id !== "hello"
@@ -151,15 +171,14 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
       <div className={styles.cards}>
         {keys.map((key) => {
           const item = works[key];
-          const framed = mode === "listen" && ["333","pdoom"].includes(key) && !drafts[key]?.square;
-          const source = framed ? item.poster : mode === "soon" && key === "hello" ? 8 : mode === "listen" ? item.square ?? item.poster : item.poster;
+          const source = mode === "soon" && key === "hello" ? 8 : mode === "listen" ? item.square ?? item.poster : item.poster;
           const cover = (mode === "listen" ? drafts[key]?.square : undefined)
             ?? (source === undefined ? undefined : artwork(source));
           return (
             <button className={styles.card} key={key} onClick={() => openWork(key, mode)}>
-              <span data-framed={framed || undefined} style={framed ? {backgroundImage: "url("+cover+")"} : undefined} className={mode === "listen" ? styles.square : mode === "extras" || mode === "soon" || item.portraitPoster || typeof item.poster === "number" ? styles.poster : styles.landscape}>
+              <span className={mode === "listen" ? styles.square : mode === "extras" || mode === "soon" || item.portraitPoster || typeof item.poster === "number" ? styles.poster : styles.landscape}>
                 {cover
-                  ? <Image className={key === "retrospectiva2026" ? styles.fullPoster : undefined} src={cover} unoptimized={cover.startsWith("data:")} alt="" fill sizes="(max-width: 640px) 44vw, 240px" />
+                  ? <Image src={cover} unoptimized={cover.startsWith("data:")} alt="" fill sizes="(max-width: 640px) 44vw, 240px" />
                   : <span className={styles.pendingArtwork} aria-hidden="true">{item.title}</span>}
               </span>
               <span className={styles.cardCopy}>
@@ -184,9 +203,22 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
           sizes="100vw"
           preload={highlight === highlights[0]}
           className={styles.heroImage}
+          style={highlight === "rex" ? { objectPosition: "center top" } : undefined}
         />}
         <div className={styles.slideStack}>
           {highlights.map(id => {
+            const campaign = festivals[id];
+            if (campaign) return (
+              <div key={id} className={styles.heroCopy} aria-hidden={id !== highlight} inert={id !== highlight}>
+                <p className={styles.accent}>{campaign.label}</p>
+                <h2>{campaign.title}</h2>
+                <p>{campaign.description}</p>
+                <div className={styles.actions}>
+                  <Link className={styles.primary} href={campaign.href}>{campaign.action}</Link>
+                  {id === "turquoise" && <Link className={styles.button} href={workUrl("333",en)}>{en?"Watch 333":"Assistir 333"}</Link>}
+                </div>
+              </div>
+            );
             const slide = works[id];
             const isShopHighlight = id === "bonequinha";
             return (
@@ -217,7 +249,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
           </button>
           <div ref={strip} className={styles.highlights} aria-label={t("Escolher destaque")}>
             {highlights.map((id) => (
-              <button key={id} aria-pressed={highlight === id} onClick={() => setHighlight(id)}>{t(id === "retrospectiva2026" ? works[id].label : works[id].title)}</button>
+              <button key={id} aria-pressed={highlight === id} onClick={() => setHighlight(id)}>{festivals[id]?.title ?? t(id === "retrospectiva2026" ? works[id].label : works[id].title)}</button>
             ))}
           </div>
         </div>
@@ -318,6 +350,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
             <div className={styles.detailBody}>
               {selection?.id === "hello" && <Premiere en={en} className={styles.primary}/>}
               {work.notes && <p>{t(work.notes)}</p>}
+              {selection && <WorkFestivalHighlights en={en} id={selection.id}/>}
               {groups.map((group) => (
                 <section key={group}>
                   <h3>{t(group)}</h3>

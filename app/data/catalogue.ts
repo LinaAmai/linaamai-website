@@ -104,7 +104,7 @@ const featuredWorks: Record<string, Work> = {
         "Pôster de 333 para o AI Film Awards Brasil"
       ]
     ],
-    "square": "0sq"
+    "square": "333-square"
   },
   "pdoom": {
     year: 2026,
@@ -118,7 +118,7 @@ const featuredWorks: Record<string, Work> = {
       video("CHPHBDqwatU", "Versão em inglês", "Versões"),
       short("RfJMoJ75u1Y", "P(DOOM) · Short"),
     ],
-    "square": "3sq"
+    "square": "pdoom-square"
   },
   "supernos": {
     year: 2026,
@@ -399,7 +399,7 @@ for (const [key, slugs] of Object.entries(releases)) {
   });
 }
 
-export const highlights = ["hello", "retrospectiva2026", "aMensageira", "bonequinha", "333", "pdoom", "supernos", "vicio"];
+export const highlights = ["rex", "turquoise", "hello", "retrospectiva2026", "aMensageira", "bonequinha", "333", "pdoom", "supernos", "vicio"];
 
 export const shelves = {
   watch: ["hello", "333", "pdoom", "supernos", "vicio", "farmarAura", "punctum", "luzNoCodigo", "organism"],
