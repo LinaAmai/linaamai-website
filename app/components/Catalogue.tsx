@@ -110,7 +110,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
     },
   };
   const featured = festivals[highlight] ?? works[highlight];
-  const heroArt: Record<string, string> = { hello: "hello-wide", "333": "333-wide", bonequinha: "mini-wide" };
+  const heroArt: Record<string, string> = { pdoom: "pdoom-wide", hello: "hello-wide", "333": "333-wide", bonequinha: "mini-wide" };
 
   const work = selection && works[selection.id];
   const media = selection?.mode === "listen" && selection.id !== "hello"
