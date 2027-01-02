@@ -203,6 +203,7 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
           sizes="100vw"
           preload={highlight === highlights[0]}
           className={styles.heroImage}
+          style={highlight === "rex" ? { objectPosition: "center top" } : undefined}
         />}
         <div className={styles.slideStack}>
           {highlights.map(id => {
