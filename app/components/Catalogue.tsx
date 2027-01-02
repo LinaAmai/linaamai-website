@@ -171,13 +171,12 @@ export default function Catalogue({ en = false }: { en?: boolean }) {
       <div className={styles.cards}>
         {keys.map((key) => {
           const item = works[key];
-          const framed = mode === "listen" && ["333","pdoom"].includes(key) && !drafts[key]?.square;
-          const source = framed ? item.poster : mode === "soon" && key === "hello" ? 8 : mode === "listen" ? item.square ?? item.poster : item.poster;
+          const source = mode === "soon" && key === "hello" ? 8 : mode === "listen" ? item.square ?? item.poster : item.poster;
           const cover = (mode === "listen" ? drafts[key]?.square : undefined)
             ?? (source === undefined ? undefined : artwork(source));
           return (
             <button className={styles.card} key={key} onClick={() => openWork(key, mode)}>
-              <span data-framed={framed || undefined} style={framed ? {backgroundImage: "url("+cover+")"} : undefined} className={mode === "listen" ? styles.square : mode === "extras" || mode === "soon" || item.portraitPoster || typeof item.poster === "number" ? styles.poster : styles.landscape}>
+              <span className={mode === "listen" ? styles.square : mode === "extras" || mode === "soon" || item.portraitPoster || typeof item.poster === "number" ? styles.poster : styles.landscape}>
                 {cover
                   ? <Image src={cover} unoptimized={cover.startsWith("data:")} alt="" fill sizes="(max-width: 640px) 44vw, 240px" />
                   : <span className={styles.pendingArtwork} aria-hidden="true">{item.title}</span>}

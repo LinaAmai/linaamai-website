@@ -653,9 +653,6 @@
 
 }
 
-.square[data-framed] {overflow:hidden;background-size:cover;background-position:center;isolation:isolate}
-.square[data-framed]::before {content:"";position:absolute;inset:-14px;background:inherit;filter:blur(12px) brightness(.55)}
-.square[data-framed] img {object-fit:contain;filter:drop-shadow(0 0 9px #0009)}
 
 /* Shared tracks reserve the tallest label, title, description and actions. */
 .slideStack {display:grid;grid-template-rows:repeat(4,auto);width:min(44vw,37rem)}
